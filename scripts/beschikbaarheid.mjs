@@ -127,7 +127,7 @@ export function toRows(locations,now=Date.now()){
     ages:named(1),g:municipalities.length&&municipalities.length<14?municipalities:null,
     home:/^Begeleiding Individueel/.test(name)||named(114).includes('Bij cliënt thuis'),
     c:'Jeugdhulp Twente',...wait,remark,
-    s:[remark&&`Toelichting van de aanbieder: ${remark}`,relation,w.waitingType==='BEDS'?'Opgave van vrije plekken.':'Termijn tot de start van de zorg.'].filter(Boolean).join('<br>'),
+    s:[remark,relation].filter(Boolean).join('<br>'),
     u:`${REGION}/${provider.slug}/${loc.slug}`,date,bw:true,live:true,checked:true,refreshState:'updated',checkedAt:new Date(now).toISOString()
    };
    if(a[0]==='Crisis')row.cr=true;
@@ -190,7 +190,7 @@ export function test(){
  const [row,...rest]=toRows(decode(html),Date.parse('2026-12-23'));
  assert.equal(rest.length,0);
  assert.deepEqual([row.p,row.l,row.b,row.date,row.g],['Karakter','Almelo / Hengelo',10,'2026-12-16',['Hengelo']]);
- assert.ok(row.s.includes(' b é /b ')||row.s.includes('b é /b'));
+ assert.equal(row.s,'b é /b');
  assert.equal(toRows(decode(html),Date.parse('2026-12-01')).length,0);
  assert.throws(()=>decode('<html></html>'));
 }

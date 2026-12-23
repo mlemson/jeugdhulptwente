@@ -10,56 +10,30 @@
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink)}button,input,select{font:inherit}a{color:var(--brand2)}
 header{background:linear-gradient(120deg,var(--brand2),var(--brand));color:#fff;padding:22px 26px}
 header h1{margin:0 0 4px;font-size:1.45rem}header p{margin:0;opacity:.88}
-.wrap{max-width:1650px;margin:auto;padding:18px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:15px;box-shadow:var(--shadow)}
-.controls{padding:15px;display:grid;grid-template-columns:1.25fr repeat(6,minmax(125px,1fr));gap:10px;align-items:end}
+.wrap{max-width:1320px;margin:auto;padding:16px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:15px;box-shadow:var(--shadow)}
+.controls{padding:15px;display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:10px;align-items:end}
 .field label{display:block;font-size:.77rem;font-weight:800;margin-bottom:5px}.field input,.field select{width:100%;border:1px solid #c5d1d7;border-radius:10px;padding:10px;background:#fff}
 .btn{border:0;border-radius:10px;padding:10px 13px;font-weight:800;cursor:pointer}.btn.primary{background:var(--brand);color:#fff}.btn.secondary{background:#fff;border:1px solid #bdcbd2}.btn.subtle{background:#f7f9fa;border:1px solid #d5dee2;color:#465963;font-weight:700}.btn:disabled{opacity:.55;cursor:not-allowed}
-.meta{margin-top:11px;padding:12px 14px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.controls .wide{grid-column:span 2}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:14px 2px 10px}
 .status{display:flex;gap:8px;align-items:center;font-size:.85rem;color:var(--muted)}.dot{width:9px;height:9px;border-radius:50%;background:#87969e}.dot.ok{background:#38a169}.dot.busy{background:#d69b20}.dot.err{background:#c44b4b}
 .notice{padding:12px 14px;border-radius:11px;margin:13px 0;font-size:.84rem;line-height:1.48}.notice.warn{background:var(--warnbg);color:#744707}.notice.info{background:var(--soft);color:#245d5a}
-.summary{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin:13px 0}.metric{padding:12px 14px}.metric small{display:block;color:var(--muted);margin-bottom:4px}.metric strong{font-size:1.3rem}
-.table-panel{overflow:hidden}.table-scroll{overflow:auto}table{border-collapse:collapse;width:100%;min-width:1700px}th,td{padding:11px 10px;border-bottom:1px solid #e5ebee;text-align:left;vertical-align:top}th{position:sticky;top:0;background:#f8fafb;z-index:1;font-size:.72rem;text-transform:uppercase;letter-spacing:.035em;color:#52636e}td{font-size:.85rem}
-.provider{font-weight:850}.chips{display:flex;gap:4px;flex-wrap:wrap}.chip{display:inline-block;padding:4px 7px;border-radius:999px;background:#edf2f4;font-size:.7rem}.chip.exact{background:var(--soft);color:#205c59}.chip.unknown{background:#fff1d4;color:#7a4a05}.chip.contract{background:#edf0ff;color:#454d86}.offer-wait-cell{line-height:1.3}.offer-wait-cell .chip{margin-bottom:4px;white-space:normal}
-.wait{font-weight:800;white-space:nowrap}.wait.short{color:var(--good)}.wait.long{color:var(--bad)}.muted{color:var(--muted)}.details{width:56px;text-align:center}.info-wrap{position:relative;display:inline-flex}.info-btn{width:28px;height:28px;border:1px solid #c7d3d8;border-radius:50%;background:#fff;color:var(--brand2);font-weight:900;cursor:help}.tip{display:none;position:absolute;right:0;top:34px;width:320px;padding:11px 12px;border-radius:10px;background:#17212b;color:#fff;text-align:left;font-weight:400;line-height:1.45;z-index:20;box-shadow:0 10px 30px rgba(0,0,0,.25)}.info-wrap:hover .tip,.info-btn:focus + .tip{display:block}.tip a{color:#bfe8ff}.tip b{display:block;margin-bottom:3px}.tip .tip-section{margin-top:10px}.source a{font-weight:750}.empty{text-align:center;padding:42px;color:var(--muted)}
+table{border-collapse:collapse;width:100%;table-layout:fixed}th,td{padding:11px 10px;border-bottom:1px solid #e5ebee;text-align:left;vertical-align:top;overflow-wrap:break-word}th{position:sticky;top:0;background:#f8fafb;z-index:1;font-size:.8rem;color:#52636e}th:first-child{border-top-left-radius:15px}th:last-child{border-top-right-radius:15px}td{font-size:.9rem;line-height:1.4}
+th:nth-child(1){width:23%}th:nth-child(2){width:17%}th:nth-child(4){width:11%}th:nth-child(5){width:13%}th:nth-child(6){width:12%}th:nth-child(7){width:50px}
+.provider{font-weight:800;text-decoration:none}.provider:hover{text-decoration:underline}.adult{margin-left:6px;font-size:.78rem;color:var(--muted);white-space:nowrap}
+.wait{font-weight:800}.wait.short{color:var(--good)}.wait.long{color:var(--bad)}.warn-text{display:block;font-weight:700;color:#854600}
+.info-wrap{position:relative;display:inline-flex}.info-btn{width:28px;height:28px;border:1px solid #c7d3d8;border-radius:50%;background:#fff;color:var(--brand2);font-weight:900;cursor:pointer}.info-btn.note{background:var(--brand);border-color:var(--brand);color:#fff}.tip{display:none;position:absolute;right:0;top:28px;width:min(320px,80vw);padding:12px;border-radius:10px;background:#17212b;color:#fff;font-size:.85rem;z-index:20;box-shadow:0 10px 30px rgba(0,0,0,.25)}.info-wrap:hover .tip,.info-wrap:focus-within .tip{display:block}.tip a{color:#bfe8ff}.tip b{display:block}.tip div+div{margin-top:10px}.empty{text-align:center;padding:42px;color:var(--muted)}
 dialog{border:0;border-radius:15px;max-width:780px;width:calc(100% - 28px);padding:0;box-shadow:0 25px 75px rgba(0,0,0,.28)}dialog::backdrop{background:rgba(14,29,35,.48)}.modal{padding:20px}.modal h2{margin-top:0}.modal pre{white-space:pre-wrap;background:#f4f7f8;border-radius:10px;padding:12px;max-height:390px;overflow:auto}
-footer{font-size:.77rem;color:var(--muted);line-height:1.5;padding:16px 2px 8px}.footer-link{border:0;background:none;padding:0;color:var(--brand2);text-decoration:underline;cursor:pointer;font:inherit}.maintenance{margin:3px 0 20px;border-top:1px solid #dce4e8;color:var(--muted);font-size:.78rem}.maintenance summary{width:max-content;margin-left:auto;padding:8px 2px;cursor:pointer;opacity:.68;user-select:none}.maintenance summary:hover,.maintenance[open] summary{opacity:1}.maintenance-body{margin-top:4px;padding:12px 14px;background:#f8fafb;border:1px solid var(--line);border-radius:12px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.maintenance-actions{display:flex;gap:8px;flex-wrap:wrap}.maintenance-note{flex-basis:100%;margin:0;color:var(--muted);font-size:.75rem}
-@media(max-width:1250px){
- .wrap{padding:12px}
- .controls{grid-template-columns:repeat(3,minmax(150px,1fr))}.controls .wide{grid-column:1/-1}
- .summary{grid-template-columns:repeat(5,minmax(110px,1fr))}
- .table-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
- table{min-width:900px;table-layout:fixed}
- th,td{padding:9px 7px}
- th{font-size:.65rem}
- td{font-size:.76rem}
- th:nth-child(1),td:nth-child(1){width:17%}
- th:nth-child(2),td:nth-child(2){width:12%}
- th:nth-child(3),td:nth-child(3){width:7%}
- th:nth-child(4),td:nth-child(4){width:23%}
- th:nth-child(5),td:nth-child(5){width:27%}
- th:nth-child(6),td:nth-child(6){width:6%}
- th:nth-child(7),td:nth-child(7){width:8%}
- th:nth-child(9),td:nth-child(9){width:42px}
- th:nth-child(8),td:nth-child(8),th:nth-child(10),td:nth-child(10),th:nth-child(11),td:nth-child(11){display:none}
- .offer-wait-cell .chips,.expertise-cell .chips,.target-cell .chips{display:block}
- .offer-wait-cell .chip,.expertise-cell .chip,.target-cell .chip{display:block;width:max-content;max-width:100%;margin:0 0 4px 0;white-space:normal}
- .details{width:42px}
-}
+footer{font-size:.77rem;color:var(--muted);line-height:1.5;padding:16px 2px 8px}.footer-link{border:0;background:none;padding:0;color:var(--brand2);text-decoration:underline;cursor:pointer;font:inherit}.maintenance{margin:3px 0 20px;border-top:1px solid #dce4e8;color:var(--muted);font-size:.78rem}.maintenance summary{width:max-content;margin-left:auto;padding:8px 2px;cursor:pointer;opacity:.68;user-select:none}.maintenance summary:hover,.maintenance[open] summary{opacity:1}.maintenance-body{margin-top:4px;padding:12px 14px;background:#f8fafb;border:1px solid var(--line);border-radius:12px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.maintenance-actions{display:flex;gap:8px;flex-wrap:wrap}
 @media(max-width:760px){
- header{padding:17px 16px}header h1{font-size:1.15rem}.wrap{padding:8px}
- .controls{grid-template-columns:1fr}.summary{grid-template-columns:repeat(2,1fr)}
- .meta{justify-content:flex-end}
- table{min-width:790px}
- th,td{padding:8px 6px}
- td{font-size:.72rem}
- .provider{font-size:.78rem}
- .chip{font-size:.62rem;padding:3px 5px}
- .maintenance summary{margin-left:0}
+ header{padding:15px 16px}header h1{font-size:1.15rem}.wrap{padding:8px}
+ .controls{grid-template-columns:1fr 1fr}.controls .wide{grid-column:1/-1}
+ thead{display:none}table,tbody{display:block}
+ tr{display:grid;grid-template-columns:1fr 1fr 34px;gap:4px 10px;padding:12px;border-bottom:1px solid #e5ebee}
+ td{padding:0;border:0}td:nth-child(1){grid-column:1/3;font-size:1rem}td:nth-child(7){grid-column:3;grid-row:1}
+ td:nth-child(2),td:nth-child(3),td:nth-child(6){grid-column:1/-1}
+ td:nth-child(n+4):nth-child(-n+6)::before{content:attr(data-label) ' ';font-weight:400;color:var(--muted)}
 }
-.quality{display:inline-block;font-size:11px;font-weight:650;border-radius:6px;padding:3px 6px;margin-top:5px;color:#854600;background:#fff0d6}
-.quality.good{color:#10624c;background:#ddf6ee}
-.wait small{display:block;font-weight:500;color:var(--muted);white-space:normal}
-.date-cell small{display:block;color:#546677;margin-top:4px;white-space:normal}
 :focus-visible{outline:3px solid #1975ac;outline-offset:3px}
 </style>
   <!-- Cloudflare Web Analytics -->
@@ -70,7 +44,7 @@ footer{font-size:.77rem;color:var(--muted);line-height:1.5;padding:16px 2px 8px}
 <header><h1>Wachtlijsten zorgaanbieders Twente</h1></header>
 <div class="wrap">
 <section class="panel controls">
-<div class="field wide"><label for="search">Zoeken op aanbieder, behandeling of expertise</label><input id="search" placeholder="Bijv. Juno, EMDR Enschede, Youz"></div>
+<div class="field wide"><label for="search">Zoeken</label><input id="search" placeholder="Bijv. Juno, EMDR Enschede, Youz"></div>
 <div class="field"><label for="target">Doelgroep</label><select id="target"><option value="">Alles</option><option>Jeugd</option><option>Volwassenen</option></select></div>
 <div class="field"><label for="careLevel">GGZ-zorgniveau</label><select id="careLevel">
 <option value="">Alle niveaus</option>
@@ -79,7 +53,7 @@ footer{font-size:.77rem;color:var(--muted);line-height:1.5;padding:16px 2px 8px}
 <option value="Niet vastgesteld">Niet vastgesteld / geen GGZ-indeling</option>
 </select></div>
 <div class="field"><label for="offerType">Aanbod</label><select id="offerType">
-<option value="__regular__">Regulier aanbod</option>
+<option value="__regular__">Ambulant</option>
 <optgroup label="Hoofdcategorie">
 <option value="Begeleiding">Begeleiding / ondersteuning</option>
 <option value="Behandeling">Behandeling / therapie</option>
@@ -109,7 +83,7 @@ footer{font-size:.77rem;color:var(--muted);line-height:1.5;padding:16px 2px 8px}
 <option value="detail:kamertraining">Kamertraining / trainingshuis</option>
 <option value="detail:residentieel">Behandelgroep / residentieel verblijf</option>
 </optgroup>
-<option value="__all__">Alles inclusief crisis/spoed</option>
+<option value="__all__">Alles</option>
 </select></div>
 <div class="field"><label for="location">Gemeente of plaats</label><select id="location"><option value="">Heel Twente</option></select></div>
 <div class="field"><label for="age">Leeftijd</label><select id="age" title="Alleen aanbieders die hun leeftijdsgroepen op de Beschikbaarheidswijzer hebben ingevuld."><option value="">Alle leeftijden</option><option>0-4 jaar</option><option>5-12 jaar</option><option>13-16 jaar</option><option>17-18 jaar</option><option>18-23 jaar</option></select></div>
@@ -154,32 +128,19 @@ footer{font-size:.77rem;color:var(--muted);line-height:1.5;padding:16px 2px 8px}
 </section>
 
 <div id="launchNotice" class="notice warn" hidden><b>Online verversen is niet actief wanneer je de HTML rechtstreeks opent.</b> Start de pagina via <code>START_WACHTLIJSTEN_TWENTE_v20.bat</code>.</div>
-<section class="panel meta">
-<div></div>
-<div><button id="reset" class="btn secondary">Filters wissen</button> <button id="sourcesBtn" class="btn secondary">Dekking & bronnen</button></div>
-</section>
+<div class="bar"><span><b id="count">0</b> resultaten van <b id="providers">0</b> aanbieders</span><button id="reset" class="btn secondary">Filters wissen</button></div>
 
-<div class="summary">
-<div class="panel metric"><small>Resultaten</small><strong id="count">0</strong></div>
-<div class="panel metric"><small>Aanbieders</small><strong id="providers">0</strong></div>
-<div class="panel metric"><small>Concrete wachttijd</small><strong id="concrete">0</strong></div>
-<div class="panel metric"><small>Wachttijd niet openbaar</small><strong id="unknown">0</strong></div>
-<div class="panel metric"><small>Actueel bevestigd</small><strong id="updated">0</strong></div>
-</div>
-
-<section class="panel table-panel"><div class="table-scroll"><table>
-<caption style="text-align:left;padding:12px;font-size:13px"><div style="max-width:min(1100px,84vw);line-height:1.5">‘Bekeken’ is de dag waarop wij de bron lazen. De brondatum is wanneer de aanbieder de opgave bijwerkte. Bij ‘Niet opnieuw bevestigd’ en ‘Bron niet bereikbaar’ staat de vorige opgave. Een streepje betekent onbekend. Regels met alleen een intaketermijn staan onder de regels waarvan de start bekend is. Verblijf verschijnt als je bij Aanbod ‘Wonen / verblijf’ kiest.</div></caption><thead><tr><th>Aanbieder</th><th>Locatie</th><th>Doelgroep</th><th title="Het soort aanbod en de specifieke hulpvorm waarop de wachttijd betrekking heeft.">Aanbod / wachttijd voor</th><th>Expertise</th><th>Intake</th><th>Behandeling/start</th><th>Contract</th><th>Info</th><th>Bron</th><th>Brondatum</th></tr></thead>
-<tbody id="rows"></tbody></table></div><div id="empty" class="empty" hidden>Geen resultaten voor deze filters.</div></section>
+<section class="panel"><table><thead><tr><th>Aanbieder</th><th>Plaats</th><th>Aanbod</th><th>Intake</th><th>Start</th><th>Bijgewerkt</th><th></th></tr></thead>
+<tbody id="rows"></tbody></table><div id="empty" class="empty" hidden>Geen resultaten voor deze filters.</div></section>
 <footer>
-  <div><b>Let op:</b> dit overzicht is bedoeld als praktische ondersteuning bij het oriënteren op jeugdhulp. Gegevens zijn afkomstig uit openbare bronnen en kunnen onvolledig, verouderd of onjuist zijn. Controleer vóór een verwijzing altijd de actuele informatie bij de aanbieder of de Beschikbaarheidswijzer.</div>
-  <div style="margin-top:8px">Een aanvulling of correctie doorgeven? Mail naar <a href="mailto:info@jeugdhulptwente.nl">info@jeugdhulptwente.nl</a> · <button id="privacyBtn" type="button" class="footer-link">Privacy</button> · <button id="disclaimerBtn" type="button" class="footer-link">Disclaimer</button></div>
+  <div>Gegevens uit openbare bronnen. Controleer de wachttijd bij de aanbieder voordat je verwijst.</div>
+  <div style="margin-top:6px"><a href="mailto:info@jeugdhulptwente.nl">info@jeugdhulptwente.nl</a> · <button id="sourcesBtn" type="button" class="footer-link">Bronnen</button> · <button id="privacyBtn" type="button" class="footer-link">Privacy</button> · <button id="disclaimerBtn" type="button" class="footer-link">Disclaimer</button></div>
 </footer>
 <details class="maintenance">
-<summary>Beheer &amp; actualiteit</summary>
+<summary>Beheer</summary>
 <div class="maintenance-body">
   <div class="status"><span id="dot" class="dot ok"></span><span id="statusText">Gegevens laden…</span></div>
   <div class="maintenance-actions"><button id="refresh" class="btn subtle">Gegevens opnieuw laden</button> <button id="reportBtn" class="btn subtle">Laatste verversrapport</button></div>
-  <p class="maintenance-note">Op de website worden dagelijks gepubliceerde gegevens automatisch ingeladen. Volledige broncontrole is alleen beschikbaar via de lokale launcher of de ingestelde GitHub-actie.</p>
 </div>
 </details>
 </div>
@@ -188,8 +149,7 @@ footer{font-size:.77rem;color:var(--muted);line-height:1.5;padding:16px 2px 8px}
 
 <dialog id="privacyDialog"><div class="modal"><h2>Privacy</h2><p>Jeugdhulptwente.nl vraagt via de website niet om persoonsgegevens en gebruikt zelf geen advertentie- of trackingcookies. Voor algemene, privacyvriendelijke bezoekersstatistieken wordt Cloudflare Web Analytics gebruikt.</p><p>Cloudflare Web Analytics is ingericht zonder cookies of lokale opslag voor het volgen van individuele bezoekers. Technische gegevens kunnen door hosting- en beveiligingsdiensten worden verwerkt om de website te leveren en te beveiligen.</p><p>Wanneer je per e-mail contact opneemt, worden je e-mailadres en de informatie die je zelf meestuurt gebruikt om op je bericht te reageren. Stuur bij voorkeur geen cliëntnamen, gezondheidsgegevens of andere onnodige persoonsgegevens per e-mail.</p><p>Vragen over privacy kunnen naar <a href="mailto:info@jeugdhulptwente.nl">info@jeugdhulptwente.nl</a>.</p><button id="closePrivacy" class="btn primary">Sluiten</button></div></dialog>
 <dialog id="disclaimerDialog"><div class="modal"><h2>Disclaimer</h2><p>Jeugdhulptwente.nl is een praktisch werkoverzicht ter ondersteuning van de eigen oriëntatie en afweging bij het zoeken naar passende hulp. Het overzicht is geen formeel verwijzingsadvies en vervangt geen professionele beoordeling.</p><p>De informatie wordt samengesteld uit openbare bronnen, waaronder websites van aanbieders en de Beschikbaarheidswijzer. Ondanks zorgvuldige controles kan informatie onvolledig, verouderd, gewijzigd of onjuist zijn. Wachttijden kunnen bovendien verschillen per hulpvraag, product, locatie, leeftijd, financiering en moment van aanmelden.</p><p>Aan de inhoud van deze website kunnen daarom geen rechten worden ontleend. Controleer vóór een verwijzing of aanmelding altijd de actuele informatie en toegankelijkheid rechtstreeks bij de betreffende aanbieder en, waar relevant, in de Beschikbaarheidswijzer.</p><button id="closeDisclaimer" class="btn primary">Sluiten</button></div></dialog>
-<dialog id="sourcesDialog"><div class="modal"><h2>Dekking en brongebruik</h2>
-<p>De aanbiederswebsite is de primaire bron; de opgaven op de Beschikbaarheidswijzer Twente worden dagelijks per aanbieder en zorgvorm overgenomen en staan als aparte regels in het overzicht. In de Beschikbaarheidswijzer betekent de wachttijd de termijn tot de daadwerkelijke start van de zorg; een intaketermijn is een afzonderlijk, optioneel gegeven. Daarom worden waarden alleen in Intake of Behandeling/start geplaatst wanneer de betekenis voldoende duidelijk is. Niet eenduidig uitleesbare waarden blijven een streepje. Gelijke wachttijdresultaten worden pas na toepassing van de filters samengevoegd.</p>
+<dialog id="sourcesDialog"><div class="modal"><h2>Bronnen</h2>
 <pre id="sourceList"></pre><button id="closeDialog" class="btn primary">Sluiten</button></div></dialog>
 
 <script>
@@ -201,7 +161,7 @@ function rawRowId(x){return [x.p,x.w||"",x.l,Array.isArray(x.d)?x.d.join("+"):x.
 let regional=[];
 let data=rowsData.filter(x=>!isWmoOnlyRow(x)).map(x=>{const clean={...x};if(Array.isArray(clean.d))clean.d=clean.d.filter(v=>v!=="Wmo");return {...clean,rid:rawRowId(clean),live:false,checked:false,refreshState:"embedded"}});
 const $=s=>document.querySelector(s);
-const els={search:$("#search"),target:$("#target"),careLevel:$("#careLevel"),offerType:$("#offerType"),location:$("#location"),age:$("#age"),expertise:$("#expertise"),rows:$("#rows"),empty:$("#empty"),count:$("#count"),providers:$("#providers"),concrete:$("#concrete"),unknown:$("#unknown"),updated:$("#updated"),dot:$("#dot"),status:$("#statusText"),refresh:$("#refresh"),launchNotice:$("#launchNotice"),reportBtn:$("#reportBtn"),refreshReport:$("#refreshReport"),refreshSummary:$("#refreshSummary")};
+const els={search:$("#search"),target:$("#target"),careLevel:$("#careLevel"),offerType:$("#offerType"),location:$("#location"),age:$("#age"),expertise:$("#expertise"),rows:$("#rows"),empty:$("#empty"),count:$("#count"),providers:$("#providers"),dot:$("#dot"),status:$("#statusText"),refresh:$("#refresh"),launchNotice:$("#launchNotice"),reportBtn:$("#reportBtn"),refreshReport:$("#refreshReport"),refreshSummary:$("#refreshSummary")};
 const uniq=a=>[...new Set(a.filter(Boolean))].sort((a,b)=>a.localeCompare(b,"nl"));
 const expertiseAliases={
 autisme:["autisme","ass","autismespectrum","autistisch","auti"],
@@ -247,8 +207,6 @@ function isWmoOnlyRow(x){
  const raw=Array.isArray(x.d)?x.d:[x.d];
  return raw.length>0 && raw.filter(Boolean).every(v=>v==="Wmo");
 }
-function targetLabel(t){return t==="Volwassenen"?"18+":t}
-function targetHtml(x){return targetsOf(x).map(t=>`<span class="chip contract" title="${t}">${targetLabel(t)}</span>`).join("")}
 function groupedExpertise(x){
  const text=(x.e||[]).join(" ").toLowerCase();
  const types=serviceTypes(x);
@@ -379,7 +337,6 @@ function displayServiceTypes(x,offerFilter=activeOfferFilter()){
  if(offerFilter&&types.includes(offerFilter))return [offerFilter];
  return types;
 }
-function serviceTypeHtml(x,offerFilter=activeOfferFilter()){return displayServiceTypes(x,offerFilter).map(t=>`<span class="chip contract">${t}</span>`).join("")}
 
 const careLevelMap={
 "DOPPA zorg":{"Jeugd":["Basis-GGZ","Specialistische GGZ"],"Volwassenen":["Basis-GGZ","Specialistische GGZ"]},
@@ -512,7 +469,7 @@ function mergeEquivalentResults(rows,offerFilter=null){
    const notes=uniqueValues(group.map(x=>{
      if(x.bw||!x.live||!/\d+\s*(?:wk|weken|maand|mnd|dagen|uur)/i.test(x.s))return x.s;
      const context=x.s.split(/(?<=[.!?])\s+/).filter(sentence=>!/\d+\s*(?:wk|weken|maand|mnd|dagen|uur)/i.test(sentence));
-     return context.join(' ')||'Zie de wachttijdkolommen en de bron voor de actuele opgave.';
+     return context.join(' ');
    }));
    const sources=uniqueValues(group.flatMap(sourceUrls));
    const names=uniqueValues(group.map(x=>x.p));
@@ -529,16 +486,9 @@ function mergeEquivalentResults(rows,offerFilter=null){
    merged.sources=sources;
    merged.date=latestDate(group.map(x=>x.date));
    merged.live=group.some(x=>x.live);
-   merged.mergedCount=group.length;
    merged.s=notes.join("<br><br>");
    return merged;
  });
-}
-
-function waitForHtml(x,offerFilter=activeOfferFilter()){
- const labels=x.ws?.length?x.ws:[waitFor(x,offerFilter)];
- return labels.flatMap(label=>String(label).split(/\s*\/\s*/).filter(Boolean))
-   .map(label=>`<div>${label}</div>`).join("");
 }
 
 function combinedOfferWaitHtml(x,offerFilter=activeOfferFilter()){
@@ -548,12 +498,7 @@ function combinedOfferWaitHtml(x,offerFilter=activeOfferFilter()){
  const generic=new Set(["Behandeling","Diagnostiek","Begeleiding","Wonen","Crisis"]);
  const specific=uniqueValues(waits.filter(label=>!generic.has(label)));
  const labels=specific.length?specific:uniqueValues([...offers,...waits]);
- return labels.map(label=>`<span class="chip contract">${label}</span>`).join("");
-}
-
-function contractHtml(x){
- return uniqueValues(String(x.c||"").split(" · "))
-   .map(value=>`<span class="chip contract">${value}</span>`).join(" ");
+ return labels.join(', ');
 }
 
 function sourceHtml(x){
@@ -561,11 +506,6 @@ function sourceHtml(x){
  return sources.map((url,index)=>
    `<a href="${url}" target="_blank" rel="noopener noreferrer">${sourceLinkLabel(url,index,sources.length)}</a>`
  ).join("<br>");
-}
-
-function mergedExplanation(x){
- if((x.mergedCount||1)<=1)return "";
- return `<br><br><b>Automatisch samengevoegd:</b> ${x.mergedCount} hulptakken hebben binnen de actieve filters exact dezelfde gepubliceerde wachttijd.`;
 }
 
 const municipalities=['Almelo','Borne','Dinkelland','Enschede','Haaksbergen','Hellendoorn','Hengelo','Hof van Twente','Losser','Oldenzaal','Rijssen-Holten','Tubbergen','Twenterand','Wierden'];
@@ -591,13 +531,12 @@ function isOld(x){return !!x.date&&Date.parse(x.date)<Date.now()-90*86400000}
 // Twee losse vragen: is de bron onlangs gelezen, en hoe oud is de opgave in die bron?
 function statusLabel(x){
  const recent=value=>value&&Date.now()-Date.parse(value)<3*86400000;
- const [label,good]=recent(x.manualAt)?['Handmatig nagekeken',true]
-  :!recent(x.checkedAt)?['Al even niet gecontroleerd']
-  :x.live?(isOld(x)?['Gecontroleerd, opgave ouder dan 90 dagen']:['Actueel bevestigd',true])
-  :x.refreshState==='unavailable'?['Bron niet bereikbaar']
-  :x.k==='unknown'?['Geen openbare wachttijd gevonden']
-  :['Niet opnieuw bevestigd'];
- return '<span class="quality '+(good?'good':'')+'">'+label+'</span>';
+ const label=recent(x.manualAt)?''
+  :!recent(x.checkedAt)?'Niet gecontroleerd'
+  :x.live?(isOld(x)?'Verouderd':'')
+  :x.refreshState==='unavailable'?'Bron onbereikbaar'
+  :x.k==='unknown'?'Niet openbaar':'Niet bevestigd';
+ return label&&'<span class="warn-text">'+label+'</span>';
 }
 // Een oude of ontbrekende eigen opgave wijkt voor de regionale opgave van dezelfde aanbieder.
 function visibleRows(){
@@ -635,29 +574,25 @@ function render(){
    return ta-tb||va-vb||a.p.localeCompare(b.p,"nl");
  });
 
- els.rows.innerHTML=list.map(x=>`<tr>
-   <td class="provider-cell" data-label="Aanbieder"><div class="provider">${x.p}</div>${statusLabel(x)}</td>
-   <td class="location-cell" data-label="Locatie">${x.l}</td>
-   <td class="target-cell" data-label="Doelgroep"><div class="chips">${targetHtml(x)}</div></td>
-   <td class="offer-wait-cell" data-label="Aanbod / wachttijd voor"><div class="chips">${combinedOfferWaitHtml(x,offerFilter)}</div></td>
-   <td class="expertise-cell" data-label="Expertise"><div class="chips">${groupedExpertise(x).map(t=>`<span class="chip">${t}</span>`).join("")}</div></td>
-   <td class="wait intake-cell ${x.i>20?"long":Number.isFinite(x.i)&&x.i<=8?"short":""}" data-label="Intake">${textWait(x,"i")}</td>
-   <td class="wait start-cell ${x.b>20?"long":Number.isFinite(x.b)&&x.b<=8?"short":""}" data-label="Behandeling/start">${textWait(x,"b")}${x.r?'<small>Zie toelichting</small>':''}</td>
-   <td class="contract-cell" data-label="Contract"><div class="chips">${contractHtml(x)}</div></td>
-   <td class="details" data-label="Info"><span class="info-wrap">
-     <button class="info-btn" type="button" aria-label="Toelichting bij ${x.p}">i</button>
-     <span class="tip" role="tooltip"><div class="tip-section"><b>Toelichting</b>${x.s}${mergedExplanation(x)}</div><div class="tip-section"><b>Vormen/expertise binnen deze selectie</b>${(x.e||[]).join("<br>")}</div><div class="tip-section"><b>Contract</b>${x.c||"Onbekend"}</div><div class="tip-section"><b>Bron</b>${sourceHtml(x)}</div><div class="tip-section"><b>Brondatum</b>${x.date||"Onbekend"}</div></span>
-   </span></td>
-   <td class="source source-cell" data-label="Bron">${sourceHtml(x)}</td>
-   <td class="date-cell" data-label="Brondatum">${x.date||'Onbekend'}<small>${x.checked&&x.checkedAt?'Bekeken '+x.checkedAt.slice(0,10):''}</small></td>
- </tr>`).join("");
+ const speed=weeks=>weeks>20?'long':Number.isFinite(weeks)&&weeks<=8?'short':'';
+ const day=value=>new Date(value).toLocaleDateString('nl-NL',{day:'numeric',month:'short',year:'numeric'});
+ els.rows.innerHTML=list.map(x=>{
+  const towns=x.l.split(' / '),adults=targetsOf(x).includes('Volwassenen');
+  const info=[['Toelichting',x.s],['Plaatsen',towns.length>3&&towns.join(', ')],['Expertise',groupedExpertise(x).join(', ')],['Contract',x.c],['Bron',sourceHtml(x)]];
+  return `<tr>
+   <td><a class="provider" href="${(x.sources||sourceUrls(x))[0]}" target="_blank" rel="noopener noreferrer">${x.p}</a>${adults?`<span class="adult">${targetsOf(x).includes('Jeugd')?'jeugd en 18+':'18+'}</span>`:''}</td>
+   <td>${towns.length>3?towns.slice(0,2).join(', ')+' +'+(towns.length-2):towns.join(', ')}</td>
+   <td>${combinedOfferWaitHtml(x,offerFilter)}</td>
+   <td class="wait ${speed(x.i)}" data-label="Intake">${textWait(x,"i")}</td>
+   <td class="wait ${speed(x.b)}" data-label="Start">${textWait(x,"b")}</td>
+   <td data-label="Bijgewerkt">${x.date?day(x.date):'Onbekend'}${statusLabel(x)}</td>
+   <td><span class="info-wrap"><button class="info-btn${x.r?' note':''}" type="button" aria-label="Toelichting bij ${x.p}">i</button><span class="tip" role="tooltip">${info.filter(([,text])=>text).map(([title,text])=>`<div><b>${title}</b>${text}</div>`).join('')}</span></span></td>
+  </tr>`;
+ }).join("");
 
  els.empty.hidden=!!list.length;
  els.count.textContent=list.length;
  els.providers.textContent=new Set(list.map(x=>normalizeProviderKey(x.p))).size;
- els.concrete.textContent=list.filter(x=>x.k==="concrete").length;
- els.unknown.textContent=list.filter(x=>x.k==="unknown").length;
- els.updated.textContent=list.filter(x=>x.live&&!isOld(x)).length;
 }
 
 const MONTH_WEEKS=4.345;

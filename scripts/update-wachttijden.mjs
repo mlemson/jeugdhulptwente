@@ -216,11 +216,11 @@ if(process.argv.includes('--test')){
   // Status: hoe recent wij lazen staat los van hoe oud de opgave is.
   const now=new Date().toISOString();
   const status=row=>{context.fixture=row;return run('statusLabel(fixture)')};
-  assert.match(status({live:true,checkedAt:now,date:now.slice(0,10)}),/good.*Actueel bevestigd/);
-  assert.match(status({live:true,checkedAt:now,date:'2026-01-01'}),/quality ">Gecontroleerd, opgave ouder/);
-  assert.match(status({live:false,checkedAt:now,date:'2026-01-01',refreshState:'checked',k:'concrete'}),/Niet opnieuw bevestigd/);
-  assert.match(status({live:false,checkedAt:now,refreshState:'unavailable'}),/Bron niet bereikbaar/);
-  assert.match(status({live:true,checkedAt:'2026-01-01T00:00:00Z'}),/Al even niet gecontroleerd/);
+  assert.match(status({live:true,checkedAt:now,date:now.slice(0,10)}),/^$/);
+  assert.match(status({live:true,checkedAt:now,date:'2026-01-01'}),/Verouderd/);
+  assert.match(status({live:false,checkedAt:now,date:'2026-01-01',refreshState:'checked',k:'concrete'}),/Niet bevestigd/);
+  assert.match(status({live:false,checkedAt:now,refreshState:'unavailable'}),/Bron onbereikbaar/);
+  assert.match(status({live:true,checkedAt:'2026-01-01T00:00:00Z'}),/Niet gecontroleerd/);
   // Sortering: een onbekende start telt niet als nul weken.
   context.fixture=[{i:1,b:null,k:'concrete'},{i:null,b:null,k:'unknown'},{i:2,b:3},{i:4,b:4,bw:true},{i:null,b:null,k:'route'}];
   assert.equal(JSON.stringify(run('fixture.map(sortRank)')),'[[1,1],[3,0],[0,5],[0,4],[2,0]]');
@@ -261,7 +261,7 @@ if(!embeddedOnly){
 const serialize=({regional,...rest})=>JSON.stringify(rest,null,2).replace(/\n\}$/,()=>',\n  "regional": [\n'+regional.map(row=>JSON.stringify(row)).join(',\n')+'\n  ]\n}\n');
 const rows=context.WachtlijstenApp.getData().map(row=>{
   const cleaned={...row};
-  delete cleaned.rid;delete cleaned.sources;delete cleaned.ws;delete cleaned.mergedCount;
+  delete cleaned.rid;delete cleaned.sources;delete cleaned.ws;
   return cleaned;
 });
 if(!Array.isArray(rows)||rows.length<20)throw new Error(`Onverwacht weinig regels: ${rows.length}`);
