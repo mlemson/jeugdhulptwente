@@ -33,6 +33,7 @@ footer{font-size:.77rem;color:var(--muted);line-height:1.5;padding:16px 2px 8px}
 @media(max-width:1100px){
  header{padding:15px 16px}header h1{font-size:1.15rem}.wrap{padding:8px}
  .controls{grid-template-columns:1fr 1fr}.controls .wide{grid-column:1/-1}
+ .subs{order:3;width:100%;margin:0}
  thead{display:none}table,tbody{display:block}
  tr{display:grid;grid-template-columns:1fr 1fr 34px;gap:4px 10px;padding:12px;border-bottom:1px solid #e5ebee}
  td{padding:0;border:0}td:nth-child(1){grid-column:1/3;font-size:1rem}td:nth-child(8){grid-column:3;grid-row:1}
@@ -59,32 +60,26 @@ footer{font-size:.77rem;color:var(--muted);line-height:1.5;padding:16px 2px 8px}
 
 <div id="results" tabindex="-1" hidden>
 <section class="panel controls">
-<div class="field wide"><label for="search">Zoeken</label><input id="search" placeholder="Bijv. Juno, EMDR Enschede, Youz"></div>
-<div class="field"><label for="target">Doelgroep</label><select id="target"><option>Jeugd</option><option>Volwassenen</option><option value="">Alles</option></select></div>
-<div class="field"><label for="careLevel">GGZ-zorgniveau</label><select id="careLevel">
-<option value="">Alle niveaus</option>
-<option value="Basis-GGZ">Generalistische basis-GGZ</option>
-<option value="Specialistische GGZ">Specialistische GGZ</option>
-<option value="Niet vastgesteld">Niet vastgesteld / geen GGZ-indeling</option>
-</select></div>
-<div class="field"><label for="offerType">Aanbod</label><select id="offerType">
-<option value="__regular__">Ambulant</option>
+<div class="field wide"><label for="search">Zoeken</label><input id="search" placeholder="Naam, plaats of behandeling"></div>
+<div class="field"><label for="offerType">Soort hulp</label><select id="offerType">
+<option value="__regular__">Alles ambulant</option>
 <optgroup label="Hoofdcategorie">
-<option value="Begeleiding">Begeleiding / ondersteuning</option>
-<option value="Behandeling">Behandeling / therapie</option>
-<option value="Diagnostiek">Diagnostiek / onderzoek</option>
-<option value="Wonen">Wonen / verblijf</option>
-<option value="Crisis">Crisis / spoedhulp</option>
+<option value="Begeleiding">Begeleiding</option>
+<option value="Behandeling">Behandeling</option>
+<option value="Diagnostiek">Diagnostiek</option>
+<option value="Wonen">Wonen</option>
+<option value="Crisis">Crisis</option>
 </optgroup>
 <optgroup label="Therapievorm">
 <option value="detail:speltherapie">Speltherapie</option>
 <option value="detail:pmt">Psychomotorische therapie / PMT</option>
 <option value="detail:beeldend">Beeldende therapie</option>
 <option value="detail:muziektherapie">Muziektherapie</option>
-<option value="detail:dansdrama">Dans- of dramatherapie</option>
+<option value="detail:vaktherapie">Alle vaktherapie</option>
 <option value="detail:systeemtherapie">Systeemtherapie</option>
 <option value="detail:emdr">EMDR</option>
 <option value="detail:cgt">CGT / gedragstherapie</option>
+<option value="detail:schema">Schema- en psychotherapie</option>
 </optgroup>
 <optgroup label="Traject of setting">
 <option value="detail:individueel">Individuele behandeling</option>
@@ -100,53 +95,40 @@ footer{font-size:.77rem;color:var(--muted);line-height:1.5;padding:16px 2px 8px}
 </optgroup>
 <option value="__all__">Alles</option>
 </select></div>
-<div class="field"><label for="location">Gemeente of plaats</label><select id="location"><option value="">Heel Twente</option></select></div>
-<div class="field"><label for="age">Leeftijd</label><select id="age" title="Alleen aanbieders die hun leeftijdsgroepen op de Beschikbaarheidswijzer hebben ingevuld."><option value="">Alle leeftijden</option><option>0-4 jaar</option><option>5-12 jaar</option><option>13-16 jaar</option><option>17-18 jaar</option><option>18-23 jaar</option></select></div>
-<div class="field"><label for="expertise">Expertise / behandeling</label><select id="expertise">
-<option value="">Alle thema’s</option>
-<optgroup label="Ontwikkeling en onderzoek">
-<option value="autisme">Autisme / ASS</option>
+<div class="field"><label for="location">Gemeente</label><select id="location"><option value="">Heel Twente</option><option>Almelo</option><option>Borne</option><option>Dinkelland</option><option>Enschede</option><option>Haaksbergen</option><option>Hellendoorn</option><option>Hengelo</option><option>Hof van Twente</option><option>Losser</option><option>Oldenzaal</option><option>Rijssen-Holten</option><option>Tubbergen</option><option>Twenterand</option><option>Wierden</option><option value="all">Ook buiten Twente</option></select></div>
+<div class="field"><label for="expertise">Thema</label><select id="expertise"><option value="">Alle thema’s</option>
 <option value="adhd">ADHD / ADD</option>
-<option value="lvb">LVB / verstandelijke beperking</option>
-<option value="leren">Leren, intelligentie en hoogbegaafdheid</option>
+<option value="angstdwang">Angst / dwang</option>
+<option value="autisme">Autisme / ASS</option>
+<option value="diagnostiek">Diagnostiek / onderzoek</option>
 <option value="dyslexie">Dyslexie</option>
-<option value="diagnostiek">Diagnostiek en onderzoek</option>
-</optgroup>
-<optgroup label="Klachten en problematiek">
-<option value="trauma">Trauma / PTSS / EMDR</option>
-<option value="angstdwang">Angst / paniek / dwang</option>
-<option value="stemming">Stemming / depressie / emotieregulatie</option>
-<option value="hechting">Hechting / ouder-kind / jonge kind</option>
-<option value="eetstoornis">Eet- en voedingsproblemen</option>
-<option value="verslaving">Verslaving / middelen / gokken / gamen</option>
-<option value="ernstigggz">Psychose / bipolair / persoonlijkheid</option>
-</optgroup>
-<optgroup label="Therapie en behandeling">
-<option value="gedragstherapie">CGT / ACT / RET / mindfulness</option>
-<option value="schema">Schema- en psychotherapie</option>
-<option value="systeem">Systeem-, gezins- en ouderbehandeling</option>
-<option value="vaktherapie">Alle vaktherapie</option>
-<option value="speltherapie">Speltherapie</option>
-<option value="pmt">Psychomotorische therapie / PMT</option>
-<option value="beeldend">Beeldende therapie</option>
-<option value="muziektherapie">Muziektherapie</option>
-<option value="dansdrama">Dans- of dramatherapie</option>
-<option value="medicatie">Medicatie / psychiatrie</option>
-<option value="groepdag">Groeps-, deeltijd- en dagbehandeling</option>
-</optgroup>
-<optgroup label="Ondersteuning en verblijf">
-<option value="begeleiding">Ambulante begeleiding</option>
-<option value="schooldag">School, dagbesteding en participatie</option>
-<option value="wonen">Wonen, verblijf en crisisopvang</option>
-</optgroup>
+<option value="eetstoornis">Eetproblemen</option>
+<option value="gedrag">Gedragsproblemen / agressie</option>
+<option value="hechting">Hechting / jonge kind</option>
+<option value="geweld">Huiselijk geweld / mishandeling</option>
+<option value="leren">Leren / hoogbegaafdheid</option>
+<option value="beperking">Lichamelijke beperking / NAH</option>
+<option value="lvb">LVB / verstandelijke beperking</option>
+<option value="opvoeding">Opvoeding / gezin / scheiding</option>
+<option value="ernstigggz">Psychose / persoonlijkheid</option>
+<option value="rouw">Rouw / verlies</option>
+<option value="schooldag">School / dagbesteding</option>
+<option value="seksualiteit">Seksualiteit / gender</option>
+<option value="stemming">Stemming / depressie</option>
+<option value="tos">Taalontwikkeling / TOS</option>
+<option value="trauma">Trauma / PTSS</option>
+<option value="verslaving">Verslaving</option>
 </select></div>
+<div class="field" id="ageField"><label for="age">Leeftijd</label><select id="age"><option value="">Alle leeftijden</option><option>0-4 jaar</option><option>5-12 jaar</option><option>13-16 jaar</option><option>17-18 jaar</option><option>18-23 jaar</option></select></div>
+<div class="field" id="levelField" hidden><label for="careLevel">GGZ-niveau</label><select id="careLevel"><option value="">Alle niveaus</option><option value="Basis-GGZ">Basis-GGZ</option><option value="Specialistische GGZ">Specialistische GGZ</option><option value="Niet vastgesteld">Onbekend</option></select></div>
+<div class="field"><label for="target">Doelgroep</label><select id="target"><option>Jeugd</option><option>Volwassenen</option><option value="">Allebei</option></select></div>
 </section>
 
 <div id="launchNotice" class="notice warn" hidden><b>Online verversen is niet actief wanneer je de HTML rechtstreeks opent.</b> Start de pagina via <code>START_WACHTLIJSTEN_TWENTE_v20.bat</code>.</div>
 <div class="bar"><span><b id="providers">0</b> aanbieders</span><label class="subs"><input id="subs" type="checkbox"> Ook onderaannemers en coöperatieleden (<span id="subsCount">0</span>)</label><button id="reset" class="btn secondary">Opnieuw kiezen</button></div>
 
 <section class="panel"><table><thead><tr><th>Aanbieder</th><th>Soort</th><th>Plaats</th><th>Aanbod</th><th>Intake</th><th>Start</th><th>Bijgewerkt</th><th></th></tr></thead>
-<tbody id="rows"></tbody></table><div id="empty" class="empty" hidden>Geen resultaten voor deze filters.</div></section>
+<tbody id="rows"></tbody></table><div id="empty" class="empty" hidden>Geen resultaten. Kies minder filters of “Ook buiten Twente”.</div></section>
 </div>
 <footer>
   <div>Gegevens uit openbare bronnen. Controleer de wachttijd bij de aanbieder voordat je verwijst.</div>
@@ -182,17 +164,24 @@ const uniq=a=>[...new Set(a.filter(Boolean))].sort((a,b)=>a.localeCompare(b,"nl"
 const expertiseAliases={
 autisme:["autisme","ass","autismespectrum","autistisch","auti"],
 adhd:["adhd","add","ad(h)d","aandacht","concentratie"],
-lvb:["lvb","licht verstandelijk","verstandelijke beperking","intellectuele beperking"],
+lvb:["lvb","sglvb","licht verstandelijk","verstandelijke beperking","intellectuele beperking"],
+gedrag:["gedragsprobl","gedragsstoornis","agressie","forensisch","overschrijdend gedrag","radicalisering"],
+opvoeding:["opvoed","scheiding","omgang","kopp","gezinsproblematiek","systeem-gezin","ouder kind relatie","ouderschap","loyaliteit","multiproblematiek"],
+rouw:["rouw"],
+geweld:["huiselijk geweld","mishandeling","eerwraak","huwelijksdwang"],
+seksualiteit:["seksue","gender"],
+tos:["tos","taalontwikkeling"],
+beperking:["lichamelijke beperking","meervoudige beperking","nah","hersenletsel","dcd"],
 leren:["leren","leerproblemen","intelligentie","hoogbegaafd","meerbegaafd","executieve functies","schooluitval","thuiszitter"],
 dyslexie:["dyslexie","ernstige dyslexie","dyslexiebehandeling","dyslexiediagnostiek"],
 diagnostiek:["diagnostiek","onderzoek","screening","classificatie","observatie","testdiagnostiek","verklarende diagnostiek"],
 trauma:["trauma","ptss","posttraum","emdr","narrative exposure","imaginaire exposure"],
-angstdwang:["angst","paniek","fobie","dwang","ocd","obsessief","selectief mutisme"],
-stemming:["depressie","somber","stemming","emotieregulatie","borderline","agressieregulatie"],
+angstdwang:["angst","paniek","fobie",/(?<!huwelijks)dwang/,"ocd","obsessief","selectief mutisme"],
+stemming:["depressie","somber","stemming","emotieregulatie","borderline","agressieregulatie","suicid","automutilatie"],
 hechting:["hechting","ouder-kind","ouderkind","imh","infant mental health","nika","jonge kind","vipp"],
-eetstoornis:["eetstoornis","eetproblemen","voedingsproblemen","anorexia","boulimia","binge","arfid"],
+eetstoornis:["eetstoornis","eetproblem","voedingsproblemen","anorexia","boulimia","binge","arfid"],
 verslaving:["verslaving","middelengebruik","alcohol","drugs","gokken","gamen"],
-ernstigggz:["psychose","psychotisch","schizofrenie","bipolair","manie","persoonlijkheid","git-pd"],
+ernstigggz:["psychose","psychotisch","schizofrenie","bipolair","manie",/persoonlijkheid(?!sonderzoek)/,"git-pd","dissociatieve"],
 gedragstherapie:["cgt","cognitieve gedragstherapie","gedragstherapie","act","acceptance and commitment","ret","rationeel emotieve","mbct","mindfulness","oplossingsgericht","protocollaire behandeling"],
 schema:["schematherapie","schema","psychotherapie","dialectische gedragstherapie","dgt"],
 systeem:["systeem","systeemtherapie","gezin","gezinsbehandeling","gezinstherapie","relatietherapie","ouderbegeleiding","oudertraining","iag","intensieve psychiatrische gezinsbegeleiding","ipg","families first","multidimensionele familie therapie"],
@@ -205,12 +194,12 @@ dansdrama:["danstherapie","dramatherapie","dans- en dramatherapie"],
 medicatie:["medicatie","medicamenteus","farmacotherapie","psychiatrie","psychiater","medicatiecontrole"],
 groepdag:["groep","groepstraining","groepsbehandeling","deeltijdbehandeling","dagbehandeling","kdc","odc","behandelgroep","observatiegroep"],
 begeleiding:["begeleiding","ambulant","ondersteunende begeleiding","pedagogische begeleiding","woonbegeleiding"],
-schooldag:["school","onderwijs","dagbesteding","participatie","werken","leren","thuiszitter"],
+schooldag:["school","onderwijs","dagbesteding","participatie","werken","thuiszitter"],
 wonen:["wonen","verblijf","residentieel","24-uurs","24 uurs","crisisopvang","crisisgroep","gezinshuis","ouder-kind wonen","moeder-kind","begeleid wonen","beschermd wonen","perspectiefgroep","jeugdzorgplus"]
 };
 const expertiseThemeLabels={
-autisme:"Autisme / ASS",adhd:"ADHD / ADD",lvb:"LVB",leren:"Leren & ontwikkeling",dyslexie:"Dyslexie",
-diagnostiek:"Diagnostiek",trauma:"Trauma & EMDR",angstdwang:"Angst & dwang",
+autisme:"Autisme / ASS",adhd:"ADHD / ADD",lvb:"LVB",gedrag:"Gedrag & agressie",opvoeding:"Opvoeding & scheiding",rouw:"Rouw",geweld:"Huiselijk geweld",seksualiteit:"Seksualiteit & gender",tos:"TOS",beperking:"Lichamelijke beperking / NAH",leren:"Leren & ontwikkeling",dyslexie:"Dyslexie",
+diagnostiek:"Diagnostiek",trauma:"Trauma",angstdwang:"Angst & dwang",
 stemming:"Stemming & emotieregulatie",hechting:"Hechting & ouder-kind",
 eetstoornis:"Eetproblemen",verslaving:"Verslaving",ernstigggz:"Ernstige GGZ-problematiek",
 gedragstherapie:"Gedragsgerichte therapie",schema:"Schema- & psychotherapie",
@@ -218,25 +207,23 @@ systeem:"Systeem & gezin",vaktherapie:"Vaktherapie",speltherapie:"Speltherapie",
 groepdag:"Groeps- & dagbehandeling",begeleiding:"Ambulante begeleiding",
 schooldag:"School & daginvulling",wonen:"Wonen & verblijf"
 };
+const wordPatterns=new Map();
+// Afkortingen tellen alleen als heel woord: anders vindt "iag" ook "diagnostiek" en "ass" ook "volwassenen".
+function hasTerm(text,term){
+ if(term instanceof RegExp)return term.test(text);
+ if(term.length>4)return text.includes(term);
+ if(!wordPatterns.has(term))wordPatterns.set(term,new RegExp('(?<![\\p{L}\\p{N}])'+term+'(?![\\p{L}\\p{N}])','u'));
+ return wordPatterns.get(term).test(text);
+}
 function targetsOf(x){return (Array.isArray(x.d)?x.d:[x.d]).filter(v=>v&&v!=="Wmo")}
 function isWmoOnlyRow(x){
  const raw=Array.isArray(x.d)?x.d:[x.d];
  return raw.length>0 && raw.filter(Boolean).every(v=>v==="Wmo");
 }
 function groupedExpertise(x){
- const text=(x.e||[]).join(" ").toLowerCase();
- const types=serviceTypes(x);
- let keys=Object.entries(expertiseAliases)
-   .filter(([key,terms])=>{
-     if(key==="diagnostiek" && !types.includes("Diagnostiek")) return false;
-     if(key==="begeleiding" && !types.includes("Begeleiding")) return false;
-     if(["trauma","angstdwang","stemming","hechting","eetstoornis","ernstigggz",
-         "gedragstherapie","schema","vaktherapie","speltherapie","pmt","beeldend","muziektherapie","dansdrama","medicatie","groepdag"].includes(key)
-        && !types.includes("Behandeling")) return false;
-     return terms.some(term=>text.includes(term.toLowerCase()));
-   }).map(([key])=>key);
+ let keys=Object.keys(expertiseAliases).filter(key=>matchesExpertise(x,key));
  if(keys.some(key=>["speltherapie","pmt","beeldend","muziektherapie","dansdrama"].includes(key)))keys=keys.filter(key=>key!=="vaktherapie");
- return keys.map(key=>expertiseThemeLabels[key]).filter((v,i,a)=>a.indexOf(v)===i).slice(0,12);
+ return uniqueValues(keys.map(key=>expertiseThemeLabels[key]));
 }
 
 const serviceTypeMap={
@@ -308,20 +295,19 @@ const offerDetailAliases={
  pmt:["psychomotorische therapie","pmt","psychomotor","bewegingstherapie"],
  beeldend:["beeldende therapie","creatieve therapie"],
  muziektherapie:["muziektherapie"],
- dansdrama:["danstherapie","dramatherapie","dans- en dramatherapie"],
  systeemtherapie:["systeemtherapie","gezinstherapie"],
  emdr:["emdr","traumabehandeling","zit"],
  cgt:["cgt","cognitieve gedragstherapie","gedragstherapie"],
  individueel:["individuele behandeling","behandeling individueel"],
  groepsbehandeling:["groepsbehandeling","behandelgroep","inbalans","incontrol"],
- iag:["iag","intensieve ambulante gezinsbehandeling","ziag","zig","mdft","kings","families first","csi","mst","zit"],
+ iag:["iag","intensieve ambulante gezinsbehandeling","ziag","zig","mdft","kings","families first","csi","mst","zit","ipg","iht","intensieve gezinsbehandeling"],
  dagbehandeling:["dagbehandeling","naschoolse dagbehandeling","kdc","odc","kinder-orthopedagogisch dagcentrum"],
  medicatie:["medicatiecontrole","medicatie","medicamenteus"],
  pleegzorg:["pleegzorg","pleeggezin"],
  gezinshuis:["gezinshuis","specialistisch gezinshuis"],
  logeren:["logeren","deeltijdverblijf","deeltijd verblijf","respijt"],
  kamertraining:["kamertraining","trainingshuis","begeleid zelfstandig wonen"],
- residentieel:["behandelgroep","residentieel","3 milieu","driemilieu","jeugdzorgplus","24-uursbehandeling","crisisverblijf"]
+ residentieel:["behandelgroep","residentieel","3 milieu","driemilieu","jeugdzorgplus","24-uursbehandeling","crisisverblijf","woongroep","ouder-kindgroep","ggz verblijf"]
 };
 function activeOfferFilter(){return SPECIFIC_OFFERS.includes(els.offerType.value)?els.offerType.value:null}
 function isDefaultHiddenSetting(x){
@@ -336,7 +322,6 @@ function explicitlyRequestsHiddenSetting(){
  const offer=els.offerType.value;
  if(offer==="__all__"||offer==="Wonen")return true;
  if(["detail:groepsbehandeling","detail:pleegzorg","detail:residentieel","detail:gezinshuis","detail:logeren","detail:kamertraining"].includes(offer))return true;
- if(["groepdag","wonen"].includes(els.expertise.value))return true;
  const q=els.search.value.trim().toLowerCase();
  return /behandelgroep|pleeggezin|pleegzorg|residentieel|gezinshuis|woongroep|logeren|kamertraining|verblijf|wonen/.test(q);
 }
@@ -347,7 +332,7 @@ function matchesOfferSelection(x,value){
  if(SPECIFIC_OFFERS.includes(value))return kindsOf(x).includes(value);
  if(value.startsWith("detail:")){
   const key=value.slice(7);const text=[x.w||"",...(x.e||[]),...serviceTypes(x)].join(" ").toLowerCase();
-  return (offerDetailAliases[key]||[key]).some(term=>text.includes(term.toLowerCase()));
+  return (offerDetailAliases[key]||expertiseAliases[key]).some(term=>hasTerm(text,term));
  }
  return true;
 }
@@ -384,14 +369,10 @@ function careLevels(x){
 }
 function matchesExpertise(x,key){
  if(!key)return true;
- const text=(x.e||[]).join(" ").toLowerCase();
- const types=serviceTypes(x);
- if(key==="diagnostiek" && !types.includes("Diagnostiek")) return false;
- if(key==="begeleiding" && !types.includes("Begeleiding")) return false;
- if(["trauma","angstdwang","stemming","hechting","eetstoornis","ernstigggz",
-     "gedragstherapie","schema","vaktherapie","speltherapie","pmt","beeldend","muziektherapie","dansdrama","medicatie","groepdag"].includes(key)
-    && !types.includes("Behandeling")) return false;
- return (expertiseAliases[key]||[key]).some(term=>text.includes(term.toLowerCase()));
+ const label={diagnostiek:"Diagnostiek",begeleiding:"Begeleiding"}[key];
+ if(label&&!serviceTypes(x).includes(label))return false;
+ const text=[x.w||"",...(x.e||[])].join(" ").toLowerCase();
+ return expertiseAliases[key].some(term=>hasTerm(text,term));
 }
 function textWait(x,field){
  const custom=x[field+"Text"];
@@ -520,7 +501,8 @@ function combinedOfferWaitHtml(x,offerFilter=activeOfferFilter()){
  const generic=new Set(["Behandeling","Diagnostiek","Begeleiding","Wonen","Crisis"]);
  const specific=uniqueValues(waits.filter(label=>!generic.has(label)));
  const labels=specific.length?specific:uniqueValues([...offers,...waits]);
- return labels.join(', ');
+ // De soort staat al in een eigen kolom.
+ return labels.map(label=>label.replace(/^(?:Behandeling|Begeleiding) Individueel$/,'Individueel').replace(/^Groeps(?:behandeling|begeleiding) (Basis|Intensief)$/,(_,level)=>'Groep '+level.toLowerCase()).replace('Kinder-orthopedagogisch dagcentrum','KDC')).join(', ');
 }
 
 function sourceHtml(x){
@@ -536,19 +518,16 @@ function places(label){
   Nijverdal:'Hellendoorn',Haarle:'Hellendoorn','Haarle (gem. Tubbergen)':'Tubbergen',Daarle:'Hellendoorn',Holten:'Rijssen-Holten','Den Ham':'Twenterand',Vroomshoop:'Twenterand',Geerdijk:'Twenterand',Deurningen:'Dinkelland',Ootmarsum:'Dinkelland',Rossum:'Dinkelland',Boekelo:'Enschede',Bornerbroek:'Almelo',Hertme:'Borne',Delden:'Hof van Twente','Ambt Delden':'Hof van Twente',Goor:'Hof van Twente',Diepenheim:'Hof van Twente',Enter:'Wierden','Hoge Hexel':'Wierden',Rietmolen:null,Fleringen:'Tubbergen',Geesteren:'Tubbergen',Harbrinkhoek:'Tubbergen',Reutum:'Tubbergen',Vasse:'Tubbergen'};
  return label.split(/\s*\/\s*/).flatMap(name=>[name,aliases[name]]).filter(Boolean);
 }
-function matchesLocation(label,choice){
- if(!choice)return true;
- if(choice==='region')return /^(?:Twente\b|Alle 14)|heel Twente/i.test(label);
- return places(label).includes(choice)||/Alle 14|heel Twente/i.test(label);
+function municipalitiesOf(label){return places(label).filter(place=>municipalities.includes(place))}
+// Een gemeente kiezen toont alleen wie daar gevestigd is, en alleen opgaven die voor die gemeente gelden.
+function matchesLocation(x,choice){
+ if(choice==='all')return true;
+ // Crisishulp werkt regionaal: een lege lijst voor een kleine gemeente zou misleiden.
+ if(!choice||x.cr)return municipalitiesOf(x.l).length>0||/twente|twentse|ambulant/i.test(x.l);
+ return municipalitiesOf(x.l).includes(choice)&&(!x.g||x.g.includes(choice));
 }
-// Hulp aan huis telt mee in elke gemeente waarvoor de aanbieder die opgeeft.
-function servesLocation(x,choice){
- return matchesLocation(x.l,choice)||(x.home===true&&municipalities.includes(choice)&&(!x.g||x.g.includes(choice)));
-}
-function fill(){
- const options=uniq([...municipalities,...data.flatMap(r=>places(r.l)).filter(p=>/^(Denekamp|Weerselo|Vriezenveen|Overdinkel|Albergen|Rijssen|Markelo|Rietmolen|Ommen)$/.test(p))]);
- els.location.innerHTML='<option value="">Heel Twente</option><option value="region">Regionale opgaven</option>'+options.map(x=>'<option>'+x+'</option>').join('');
-}
+// Zonder opgegeven leeftijd telt wat de aanbieder elders opgeeft; is ook dat onbekend, dan blijft de regel staan.
+function matchesAge(x,age){return !age||!x.ages?.length||x.ages.includes(age)}
 function isOld(x){return !!x.date&&Date.parse(x.date)<Date.now()-90*86400000}
 // Twee losse vragen: is de bron onlangs gelezen, en hoe oud is de opgave in die bron?
 function statusLabel(x){
@@ -566,7 +545,17 @@ function visibleRows(){
  const keys=rows=>new Set(rows.map(r=>normalizeProviderKey(r.p)));
  const known=keys(regional),fresh=keys(regional.filter(r=>Date.parse(r.date)>recent));
  const replaced=x=>x.k==='unknown'?known.has(normalizeProviderKey(x.p)):fresh.has(normalizeProviderKey(x.p))&&!(Date.parse(x.date)>recent);
- return [...data.filter(x=>x.live||targetsOf(x).includes('Volwassenen')||!replaced(x)),...regional];
+ const towns=new Map(),ages=new Map(),add=(map,key,values)=>map.set(key,uniqueValues([...(map.get(key)||[]),...values]));
+ for(const r of regional){
+  const key=normalizeProviderKey(r.p);
+  add(towns,key,r.l.split(' / ').filter(town=>municipalitiesOf(town).length));
+  add(ages,key,r.ages||[]);
+ }
+ // "Twente" is geen vestiging: gebruik dan de adressen die de aanbieder regionaal opgeeft.
+ return [...data.filter(x=>x.live||targetsOf(x).includes('Volwassenen')||!replaced(x)),...regional].map(x=>{
+  const key=normalizeProviderKey(x.p),known=towns.get(key);
+  return {...x,l:!municipalitiesOf(x.l).length&&/twente/i.test(x.l)&&known?.length?known.join(' / '):x.l,ages:x.ages?.length?x.ages:ages.get(key)||[]};
+ });
 }
 // Regionale opgaven tellen vanaf aanmelding; bij aanbiederssites volgt de behandelwachttijd op de intake.
 function sortRank(x){
@@ -577,24 +566,31 @@ function sortRank(x){
 }
 const expanded=new Set();
 function render(){
- const q=els.search.value.trim().toLowerCase();
+ const plain=value=>String(value).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+ const q=plain(els.search.value.trim());
  const offerFilter=activeOfferFilter();
+ const youth=els.target.value==='Jeugd',adults=els.target.value==='Volwassenen';
+ $("#ageField").hidden=!youth;$("#levelField").hidden=!adults;
+ const age=youth?els.age.value:'',level=adults?els.careLevel.value:'';
+ const isNamed=x=>q&&plain(x.p).includes(q);
+ // Korte zoekwoorden tellen vanaf het begin van een woord.
+ const finds=(hay,word)=>word.length>4?hay.includes(word):hay.split(/[^\p{L}\p{N}]+/u).some(part=>part.startsWith(word))||(/[^\p{L}\p{N}]/u.test(word)&&hay.includes(word));
 
  const filtered=visibleRows().filter(x=>{
-   const hay=[x.p,x.l,...targetsOf(x),x.c,x.s,x.w||"",...serviceTypes(x),...x.e].join(" ").toLowerCase();
-   return q.split(/\s+/).every(word=>/^(?:behandeling|begeleiding)$/.test(word)?kindsOf(x).some(kind=>kind.toLowerCase()===word):hay.includes(word))
+   const hay=plain([x.p,x.l,...places(x.l),...targetsOf(x),x.c,x.s,x.w||"",...serviceTypes(x),...x.e].join(" "));
+   return (!q||q.split(/\s+/).every(word=>/^(?:behandeling|begeleiding)$/.test(word)?kindsOf(x).some(kind=>kind.toLowerCase()===word):finds(hay,word)))
      &&(!isDefaultHiddenSetting(x)||explicitlyRequestsHiddenSetting())
      &&(!els.target.value||targetsOf(x).includes(els.target.value))
-     &&(!els.careLevel.value||careLevels(x).includes(els.careLevel.value))
+     &&(!level||careLevels(x).includes(level))
      &&matchesOfferSelection(x,els.offerType.value)
-     &&servesLocation(x,els.location.value)
-     &&(!els.age.value||(x.ages||[]).includes(els.age.value))
+     &&(matchesLocation(x,els.location.value)||(!els.location.value&&isNamed(x)))
+     &&matchesAge(x,age)
      &&matchesExpertise(x,els.expertise.value);
  });
 
  // Onderaannemers en coöperatieleden staan standaard uit, behalve wie in de eigen lijst staat of op naam wordt gezocht.
  const own=new Set(data.map(x=>normalizeProviderKey(x.p)));
- const isExtra=x=>x.sub&&!own.has(normalizeProviderKey(x.p))&&!(q&&x.p.toLowerCase().includes(q));
+ const isExtra=x=>x.sub&&!own.has(normalizeProviderKey(x.p))&&!isNamed(x);
  $("#subsCount").textContent=new Set(filtered.filter(isExtra).map(x=>normalizeProviderKey(x.p))).size;
  const list=mergeEquivalentResults($("#subs").checked?filtered:filtered.filter(x=>!isExtra(x)),offerFilter);
  list.sort((a,b)=>{
@@ -612,10 +608,11 @@ function render(){
  }
  const lines=[...groups].flatMap(([key,group])=>(expanded.has(key)?group:group.slice(0,1)).map((x,n)=>[x,n?0:group.length-1,key]));
  els.rows.innerHTML=lines.map(([x,more,key])=>{
-  const towns=x.l.split(' / '),adults=targetsOf(x).includes('Volwassenen');
+  const near=town=>municipalitiesOf(town).includes(els.location.value)?0:municipalitiesOf(town).length?1:2;
+  const towns=x.l.split(' / ').sort((a,b)=>near(a)-near(b)),adults=targetsOf(x).includes('Volwassenen');
   const info=[['Toelichting',x.s],['Plaatsen',towns.length>3&&towns.join(', ')],['Expertise',groupedExpertise(x).join(', ')],['Contract',x.c],['Bron',sourceHtml(x)]];
   return `<tr>
-   <td><a class="provider" href="${(x.sources||sourceUrls(x))[0]}" target="_blank" rel="noopener noreferrer">${x.p}</a>${adults?`<span class="adult">${targetsOf(x).includes('Jeugd')?'jeugd en 18+':'18+'}</span>`:''}${more?`<button class="more" type="button" data-key="${key}" aria-expanded="${expanded.has(key)}">${expanded.has(key)?'Minder tonen':'Nog '+more+(more>1?' wachttijden':' wachttijd')}</button>`:''}</td>
+   <td><a class="provider" href="${(x.sources||sourceUrls(x))[0]}" target="_blank" rel="noopener noreferrer">${x.p}</a>${adults?`<span class="adult">${targetsOf(x).includes('Jeugd')?'jeugd en 18+':'18+'}</span>`:''}${age&&!x.ages.length?'<span class="warn-text">Leeftijd onbekend</span>':''}${more?`<button class="more" type="button" data-key="${key}" aria-expanded="${expanded.has(key)}">${expanded.has(key)?'Minder tonen':'Nog '+more+(more>1?' wachttijden':' wachttijd')}</button>`:''}</td>
    <td>${kindsOf(x).filter(kind=>kind!=='Niet vastgesteld').map(kind=>`<span class="kind ${kind.toLowerCase()}">${kind}</span>`).join('')||'-'}</td>
    <td>${towns.length>3?towns.slice(0,2).join(', ')+' +'+(towns.length-2):towns.join(', ')}</td>
    <td>${combinedOfferWaitHtml(x,offerFilter)}</td>
@@ -671,7 +668,7 @@ async function loadPublishedData(){
 async function reloadPublishedData(){
  els.refresh.disabled=true;els.dot.className="dot busy";els.status.textContent="Gepubliceerde gegevens opnieuw laden…";
  const loaded=await loadPublishedData();
- fill();render();updateSourceList();
+ render();updateSourceList();
  if(loaded){els.dot.className="dot ok";els.status.textContent=`Gepubliceerd overzicht geladen · ${formatPublishedAt(globalThis.__publishedAt)}`}
  else{els.dot.className="dot err";els.status.textContent="Nieuwe publicatie niet bereikbaar; bestaande gegevens blijven zichtbaar"}
  els.refresh.disabled=false;
@@ -1084,7 +1081,7 @@ async function init(){
  let published=false;
  if(location.protocol!=="file:")published=await loadPublishedData();
  if(isLocalServer()&&!published)loadSavedData();
- updateSourceList();fill();render();
+ updateSourceList();render();
  if(location.protocol==="file:"){
   els.launchNotice.hidden=false;els.refresh.disabled=true;
   els.refresh.title="Start via START_WACHTLIJSTEN_TWENTE_v20.bat om bronnen te controleren";

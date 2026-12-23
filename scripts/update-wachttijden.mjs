@@ -187,8 +187,8 @@ if(process.argv.includes('--test')){
   assert.equal(run("rowsFor('Youz poli Twente').find(r=>r.d==='Volwassenen').i"),4);
   assert.equal(parse('parseDoppa','doppazorg.nl','Kind en jeugd Locatie Enschede Behandeling: 3 maanden Diagnostiek: 3 tot 6 maanden Locatie Oldenzaal Behandeling: 8 maanden Volwassenen Locatie Enschede Behandeling/diagnostiek: 11 maanden'),4);
   assert.equal(run("rowsFor('DOPPA zorg').find(r=>r.l==='Enschede'&&r.w==='Diagnostiek').iText"),'3–6 mnd');
-  assert.equal(run("matchesLocation('Hof van Twente','Hengelo')"),false);
-  assert.equal(run("matchesLocation('Enschede / Twente','Enschede')"),true);
+  assert.equal(run("matchesLocation({l:'Hof van Twente'},'Hengelo')"),false);
+  assert.equal(run("matchesLocation({l:'Enschede / Twente'},'Enschede')"),true);
   assert.equal(run("pageDate('Wachttijden')"),null);
   run("els.search.value='Juno Enschede';render()");
   assert.match(getElement('rows').innerHTML,/Praktijk Juno/);
@@ -224,20 +224,35 @@ if(process.argv.includes('--test')){
   // Sortering: een onbekende start telt niet als nul weken.
   context.fixture=[{i:1,b:null,k:'concrete'},{i:null,b:null,k:'unknown'},{i:2,b:3},{i:4,b:4,bw:true},{i:null,b:null,k:'route'}];
   assert.equal(JSON.stringify(run('fixture.map(sortRank)')),'[[2,1,1],[2,3,0],[2,0,5],[2,0,4],[2,2,0]]');
-  // Een verouderde eigen opgave wijkt voor een recente regionale opgave; volwassenen en hulp aan huis blijven vindbaar.
-  context.fixture=[{p:'Karakter',l:'Hengelo',home:true,g:['Borne'],date:now.slice(0,10)}];
+  // Een verouderde eigen opgave wijkt voor een recente regionale opgave; volwassenen blijven vindbaar.
+  context.fixture=[{p:'Karakter',l:'Hengelo',date:now.slice(0,10)}];
   run("regional=fixture;rowsFor('Karakter')[0].live=false;rowsFor('Karakter')[0].date='2026-08-05'");
   assert.equal(run("visibleRows().filter(r=>r.p==='Karakter').length"),1);
-  assert.equal(run("servesLocation(fixture[0],'Borne')"),true);
-  assert.equal(run("servesLocation(fixture[0],'Almelo')"),false);
   run('regional=[]');
+  // Gemeente: alleen de vestiging telt, en alleen als de opgave voor die gemeente geldt.
+  const at=(l,choice,g)=>{Object.assign(context,{l,choice,g});return run('matchesLocation({l,g},choice)')};
+  assert.deepEqual([at('Nijverdal','Hellendoorn'),at('Assen / Hengelo','Hengelo'),at('Twente','Hengelo'),at('Alle 14 Twentse gemeenten','Borne'),at('Nijverdal','Hellendoorn',['Tubbergen'])],[true,true,false,false,false]);
+  assert.deepEqual([at('Assen',''),at('Assen','all'),at('Twente',''),at('Goor','')],[false,true,true,true]);
+  assert.equal(run("matchesLocation({l:'Enschede',cr:true},'Borne')"),true);
+  run("regional=[{p:'Jarabee',l:'Assen / Hengelo',date:'2020-01-01',ages:['0-4 jaar']}]");
+  assert.equal(run("visibleRows().find(r=>r.p==='Jarabee'&&!r.bw).l"),'Hengelo');
+  run('regional=[]');
+  // Afkortingen tellen alleen als heel woord en thema's gelden voor elke soort hulp.
+  const theme=(e,key,a='Begeleiding')=>{Object.assign(context,{e,key,a});return run('matchesExpertise({e:[e],a:[a]},key)')};
+  assert.deepEqual([theme('Trauma','trauma'),theme('Eetproblematiek','eetstoornis'),theme('Suicide','stemming'),theme('Autismespectrumstoornis - ASS','autisme'),theme('Faalangst','angstdwang')],[true,true,true,true,true]);
+  assert.deepEqual([theme('Jongvolwassenen','autisme'),theme('Huwelijksdwang','angstdwang'),theme('Persoonlijkheidsonderzoek','ernstigggz'),theme('Diagnostiek','diagnostiek')],[false,false,false,false]);
+  assert.deepEqual(['Diagnostiek','IAG'].map(w=>{context.w=w;return run("matchesOfferSelection({w,a:['Behandeling']},'detail:iag')")}),[false,true]);
+  // Elke keuze in de filters heeft een werkende zoekregel.
+  for(const [,key] of html.split('id="expertise"')[1].split('</select>')[0].matchAll(/value="(\w+)"/g))assert.ok(run('expertiseAliases')[key],key);
+  for(const [,key] of html.matchAll(/value="detail:(\w+)"/g))assert.ok(run('offerDetailAliases')[key]||run('expertiseAliases')[key],key);
+  assert.deepEqual(['0-4 jaar','5-12 jaar'].map(age=>{context.age=age;return run("matchesAge({ages:['0-4 jaar']},age)")}),[true,false]);
   assert.equal(run("visibleRows().filter(r=>r.p==='Karakter').length"),1);
   // Behandeling en begeleiding blijven gescheiden, ook bij gelijke wachttijd.
   context.fixture=['Behandeling','Begeleiding'].map(kind=>({p:'X',l:'Enschede',d:'Jeugd',a:[kind],w:kind+' Individueel',e:['Gezinsbehandeling'],s:'',c:'',b:4,bText:'4 wk',bw:true,live:true}));
   assert.equal(run('mergeEquivalentResults(fixture).map(r=>r.kinds.join()).join("|")'),'Behandeling|Begeleiding');
   run("regional=fixture;els.search.value='x behandeling';render();regional=[]");
-  assert.match(getElement('rows').innerHTML,/Behandeling Individueel/);
-  assert.doesNotMatch(getElement('rows').innerHTML,/Begeleiding Individueel/);
+  assert.match(getElement('rows').innerHTML,/kind behandeling/);
+  assert.doesNotMatch(getElement('rows').innerHTML,/kind begeleiding/);
   assert.doesNotMatch(getElement('rows').innerHTML,/Invalid Date/);
   // Behandeling staat voor begeleiding, ook als begeleiding sneller kan starten.
   assert.equal(run("[{a:['Begeleiding'],b:0,bw:true},{a:['Behandeling'],b:9,bw:true}].sort((a,b)=>sortRank(a)[0]-sortRank(b)[0])[0].a[0]"),'Behandeling');

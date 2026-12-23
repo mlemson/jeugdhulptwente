@@ -125,7 +125,6 @@ export function toRows(locations,now=Date.now()){
     p:clean(SITE_NAMES[provider.name]||provider.name),w:name,a,l:'',d:'Jeugd',
     e:[...new Set([...named(13),...named(7),...named(89)].map(t=>t.replace(/^Kind van Ouder.*/,'KOPP / KOV')))],
     ages:named(1),g:municipalities.length&&municipalities.length<14?municipalities:null,
-    home:/^Begeleiding Individueel/.test(name)||named(114).includes('Bij cliënt thuis'),
     c:'Jeugdhulp Twente',...wait,remark,
     s:[remark,relation].filter(Boolean).join('<br>'),
     ...(relation&&{sub:true}),
@@ -134,7 +133,7 @@ export function toRows(locations,now=Date.now()){
    if(a[0]==='Crisis')row.cr=true;
    if(a[0]==='Wonen')row.res=true;
    const old=Date.parse(date)<now-90*DAY;
-   const key=JSON.stringify([row.p,row.w,row.iText,row.bText,remark,row.g,row.home,old]);
+   const key=JSON.stringify([row.p,row.w,row.iText,row.bText,remark,row.g,old]);
    const same=groups.get(key);
    if(!same){groups.set(key,{...row,cities:new Set([cityOf(loc.address?.city?.name)])});continue;}
    same.cities.add(cityOf(loc.address?.city?.name));
