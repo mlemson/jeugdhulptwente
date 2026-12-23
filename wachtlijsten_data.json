@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-23T16:12:45.843Z",
+  "generatedAt": "2026-12-23T16:14:19.727Z",
   "rows": [
     {
       "p": "DOPPA zorg",
@@ -28,7 +28,7 @@
       "checked": true,
       "refreshState": "updated",
       "iText": "3 mnd",
-      "checkedAt": "2026-12-23T16:12:45.778Z",
+      "checkedAt": "2026-12-23T16:14:19.662Z",
       "bText": null
     },
     {
@@ -55,7 +55,7 @@
       "checked": true,
       "refreshState": "updated",
       "iText": "3–6 mnd",
-      "checkedAt": "2026-12-23T16:12:45.779Z",
+      "checkedAt": "2026-12-23T16:14:19.662Z",
       "bText": null
     },
     {
@@ -84,7 +84,7 @@
       "live": true,
       "checked": true,
       "refreshState": "updated",
-      "checkedAt": "2026-12-23T16:12:45.779Z",
+      "checkedAt": "2026-12-23T16:14:19.663Z",
       "iText": "11 mnd",
       "bText": null
     },
@@ -113,7 +113,7 @@
       "live": true,
       "checked": true,
       "refreshState": "updated",
-      "checkedAt": "2026-12-23T16:12:45.782Z",
+      "checkedAt": "2026-12-23T16:14:19.665Z",
       "iText": null,
       "bText": null
     },
@@ -141,7 +141,7 @@
       "live": true,
       "checked": true,
       "refreshState": "updated",
-      "checkedAt": "2026-12-23T16:12:45.783Z",
+      "checkedAt": "2026-12-23T16:14:19.666Z",
       "iText": null,
       "bText": null
     },
@@ -169,7 +169,7 @@
       "live": true,
       "checked": true,
       "refreshState": "updated",
-      "checkedAt": "2026-12-23T16:12:45.783Z",
+      "checkedAt": "2026-12-23T16:14:19.666Z",
       "iText": null,
       "bText": null
     },
@@ -191,7 +191,7 @@
       "live": true,
       "checked": true,
       "refreshState": "updated",
-      "checkedAt": "2026-12-23T16:12:45.782Z",
+      "checkedAt": "2026-12-23T16:14:19.665Z",
       "iText": null,
       "bText": null
     },
@@ -230,7 +230,7 @@
         "https://boncura.nl/",
         "https://app.beschikbaarheidswijzer.nl/app/v3/dashboard?selregio=bswtwe"
       ],
-      "checkedAt": "2026-12-23T16:12:45.814Z"
+      "checkedAt": "2026-12-23T16:14:19.711Z"
     },
     {
       "p": "Boncura",
@@ -262,9 +262,9 @@
       "u": "https://boncura.nl/",
       "date": "2026-06-10",
       "live": false,
-      "checked": true,
-      "refreshState": "checked",
-      "checkedAt": "2026-12-23T16:12:45.814Z"
+      "checked": false,
+      "refreshState": "unavailable",
+      "checkedAt": "2026-12-23T16:14:19.699Z"
     },
     {
       "p": "Accare",
@@ -290,7 +290,7 @@
       "refreshState": "updated",
       "iText": null,
       "bText": null,
-      "checkedAt": "2026-12-23T16:12:45.783Z"
+      "checkedAt": "2026-12-23T16:14:19.666Z"
     },
     {
       "p": "ZMTwente",
@@ -319,7 +319,7 @@
       "refreshState": "updated",
       "iText": null,
       "bText": null,
-      "checkedAt": "2026-12-23T16:12:45.784Z"
+      "checkedAt": "2026-12-23T16:14:19.667Z"
     },
     {
       "p": "ZMTwente",
@@ -346,7 +346,7 @@
       "refreshState": "updated",
       "iText": null,
       "bText": null,
-      "checkedAt": "2026-12-23T16:12:45.784Z"
+      "checkedAt": "2026-12-23T16:14:19.667Z"
     },
     {
       "p": "Helios / KIDSclinic",
@@ -377,7 +377,7 @@
         "https://kidsclinic.nl/specialismen/ggz-kind-jeugd/",
         "https://app.beschikbaarheidswijzer.nl/app/v3/dashboard?selregio=bswtwe"
       ],
-      "checkedAt": "2026-12-23T16:12:45.815Z"
+      "checkedAt": "2026-12-23T16:14:19.711Z"
     },
     {
       "p": "Karakter",
@@ -427,7 +427,7 @@
       "live": false,
       "checked": true,
       "refreshState": "checked",
-      "checkedAt": "2026-12-23T16:12:45.784Z"
+      "checkedAt": "2026-12-23T16:14:19.711Z"
     },
     {
       "p": "Dimencegroep",
@@ -454,7 +454,7 @@
       "live": false,
       "checked": true,
       "refreshState": "checked",
-      "checkedAt": "2026-12-23T16:12:45.815Z"
+      "checkedAt": "2026-12-23T16:14:19.711Z"
     },
     {
       "p": "Mediant",
@@ -482,8 +482,8 @@
       "date": "2026-08-06",
       "live": false,
       "checked": true,
-      "refreshState": 0,
-      "checkedAt": "2026-12-23T16:12:45.790Z"
+      "refreshState": "checked",
+      "checkedAt": "2026-12-23T16:14:19.711Z"
     },
     {
       "p": "Mediant Centrum voor Jeugd",
@@ -526,13 +526,13 @@
       "date": "2026-08-11",
       "live": false,
       "checked": true,
-      "refreshState": 2,
+      "refreshState": "checked",
       "us": [
         "https://mediant.nl/clienten/aanmeldprocedure-en-informatie-voor-client/wachttijden",
         "https://app.beschikbaarheidswijzer.nl/app/v3/dashboard?selregio=bswtwe"
       ],
       "iText": "Langere wachttijd",
-      "checkedAt": "2026-12-23T16:12:45.790Z"
+      "checkedAt": "2026-12-23T16:14:19.711Z"
     },
     {
       "p": "Mediant",
@@ -556,8 +556,8 @@
       "date": "2026-07-09",
       "live": false,
       "checked": true,
-      "refreshState": 0,
-      "checkedAt": "2026-12-23T16:12:45.790Z"
+      "refreshState": "checked",
+      "checkedAt": "2026-12-23T16:14:19.711Z"
     },
     {
       "p": "Mediant BalanZ",
@@ -588,7 +588,7 @@
       "refreshState": "updated",
       "iText": null,
       "bText": null,
-      "checkedAt": "2026-12-23T16:12:45.790Z"
+      "checkedAt": "2026-12-23T16:14:19.673Z"
     },
     {
       "p": "Mediant",
@@ -611,8 +611,8 @@
       "date": "2026-07-09",
       "live": false,
       "checked": true,
-      "refreshState": 0,
-      "checkedAt": "2026-12-23T16:12:45.790Z"
+      "refreshState": "checked",
+      "checkedAt": "2026-12-23T16:14:19.711Z"
     },
     {
       "p": "Mediant",
@@ -636,8 +636,8 @@
       "date": "2026-07-09",
       "live": false,
       "checked": true,
-      "refreshState": 0,
-      "checkedAt": "2026-12-23T16:12:45.790Z"
+      "refreshState": "checked",
+      "checkedAt": "2026-12-23T16:14:19.711Z"
     },
     {
       "p": "Mediant",
@@ -661,8 +661,8 @@
       "date": "2026-07-09",
       "live": false,
       "checked": true,
-      "refreshState": 0,
-      "checkedAt": "2026-12-23T16:12:45.790Z"
+      "refreshState": "checked",
+      "checkedAt": "2026-12-23T16:14:19.711Z"
     },
     {
       "p": "Mediant",
@@ -686,8 +686,8 @@
       "date": "2026-07-09",
       "live": false,
       "checked": true,
-      "refreshState": 0,
-      "checkedAt": "2026-12-23T16:12:45.790Z"
+      "refreshState": "checked",
+      "checkedAt": "2026-12-23T16:14:19.711Z"
     },
     {
       "p": "Mediant",
@@ -711,8 +711,8 @@
       "date": "2026-07-09",
       "live": false,
       "checked": true,
-      "refreshState": 0,
-      "checkedAt": "2026-12-23T16:12:45.790Z"
+      "refreshState": "checked",
+      "checkedAt": "2026-12-23T16:14:19.711Z"
     },
     {
       "p": "Mediant",
@@ -736,8 +736,8 @@
       "date": "2026-07-09",
       "live": false,
       "checked": true,
-      "refreshState": 0,
-      "checkedAt": "2026-12-23T16:12:45.790Z"
+      "refreshState": "checked",
+      "checkedAt": "2026-12-23T16:14:19.711Z"
     },
     {
       "p": "Mediant",
@@ -764,7 +764,7 @@
       "refreshState": "updated",
       "iText": null,
       "bText": null,
-      "checkedAt": "2026-12-23T16:12:45.790Z"
+      "checkedAt": "2026-12-23T16:14:19.673Z"
     },
     {
       "p": "Mediant",
@@ -791,7 +791,7 @@
       "refreshState": "updated",
       "iText": null,
       "bText": null,
-      "checkedAt": "2026-12-23T16:12:45.790Z"
+      "checkedAt": "2026-12-23T16:14:19.673Z"
     },
     {
       "p": "Jarabee",
@@ -827,7 +827,7 @@
       "refreshState": "updated",
       "iText": null,
       "bText": null,
-      "checkedAt": "2026-12-23T16:12:45.792Z"
+      "checkedAt": "2026-12-23T16:14:19.675Z"
     },
     {
       "p": "Jarabee",
@@ -861,7 +861,7 @@
       "refreshState": "updated",
       "iText": null,
       "bText": null,
-      "checkedAt": "2026-12-23T16:12:45.792Z"
+      "checkedAt": "2026-12-23T16:14:19.675Z"
     },
     {
       "p": "Jarabee",
@@ -894,7 +894,7 @@
       "live": false,
       "checked": true,
       "refreshState": "checked",
-      "checkedAt": "2026-12-23T16:12:45.792Z"
+      "checkedAt": "2026-12-23T16:14:19.711Z"
     },
     {
       "p": "Jarabee",
@@ -929,7 +929,7 @@
       "live": false,
       "checked": true,
       "refreshState": "checked",
-      "checkedAt": "2026-12-23T16:12:45.792Z"
+      "checkedAt": "2026-12-23T16:14:19.711Z"
     },
     {
       "p": "Jarabee",
@@ -960,7 +960,7 @@
       "live": false,
       "checked": true,
       "refreshState": "checked",
-      "checkedAt": "2026-12-23T16:12:45.792Z"
+      "checkedAt": "2026-12-23T16:14:19.711Z"
     },
     {
       "p": "Jarabee",
@@ -991,7 +991,7 @@
       "live": false,
       "checked": true,
       "refreshState": "checked",
-      "checkedAt": "2026-12-23T16:12:45.792Z"
+      "checkedAt": "2026-12-23T16:14:19.711Z"
     },
     {
       "p": "Jarabee",
@@ -1024,7 +1024,7 @@
       "live": false,
       "checked": true,
       "refreshState": "checked",
-      "checkedAt": "2026-12-23T16:12:45.792Z"
+      "checkedAt": "2026-12-23T16:14:19.711Z"
     },
     {
       "p": "Jarabee",
@@ -1054,7 +1054,7 @@
       "live": false,
       "checked": true,
       "refreshState": "checked",
-      "checkedAt": "2026-12-23T16:12:45.792Z"
+      "checkedAt": "2026-12-23T16:14:19.711Z"
     },
     {
       "p": "Jarabee",
@@ -1085,7 +1085,7 @@
       "live": false,
       "checked": true,
       "refreshState": "checked",
-      "checkedAt": "2026-12-23T16:12:45.792Z"
+      "checkedAt": "2026-12-23T16:14:19.711Z"
     },
     {
       "p": "Jarabee",
@@ -1116,7 +1116,7 @@
       "live": false,
       "checked": true,
       "refreshState": "checked",
-      "checkedAt": "2026-12-23T16:12:45.792Z"
+      "checkedAt": "2026-12-23T16:14:19.711Z"
     },
     {
       "p": "Aveleijn",
@@ -1153,7 +1153,7 @@
         "https://www.aveleijn.nl/professionals/zorgaanbod/ondersteuning-voor-kinderen",
         "https://app.beschikbaarheidswijzer.nl/app/v3/dashboard?selregio=bswtwe"
       ],
-      "checkedAt": "2026-12-23T16:12:45.815Z"
+      "checkedAt": "2026-12-23T16:14:19.711Z"
     },
     {
       "p": "Tactus",
@@ -1179,7 +1179,7 @@
       "refreshState": "updated",
       "iText": null,
       "bText": null,
-      "checkedAt": "2026-12-23T16:12:45.792Z"
+      "checkedAt": "2026-12-23T16:14:19.675Z"
     },
     {
       "p": "Tactus",
@@ -1205,7 +1205,7 @@
       "refreshState": "updated",
       "iText": null,
       "bText": null,
-      "checkedAt": "2026-12-23T16:12:45.792Z"
+      "checkedAt": "2026-12-23T16:14:19.675Z"
     },
     {
       "p": "Instituut van der Stam",
@@ -1231,7 +1231,7 @@
       "live": false,
       "checked": true,
       "refreshState": "checked",
-      "checkedAt": "2026-12-23T16:12:45.794Z"
+      "checkedAt": "2026-12-23T16:14:19.711Z"
     },
     {
       "p": "Instituut van der Stam",
@@ -1255,7 +1255,7 @@
       "live": false,
       "checked": true,
       "refreshState": "checked",
-      "checkedAt": "2026-12-23T16:12:45.794Z"
+      "checkedAt": "2026-12-23T16:14:19.711Z"
     },
     {
       "p": "Psychologiepraktijk Esther Boonk",
@@ -1283,7 +1283,7 @@
       "live": false,
       "checked": true,
       "refreshState": "checked",
-      "checkedAt": "2026-12-23T16:12:45.795Z"
+      "checkedAt": "2026-12-23T16:14:19.711Z"
     },
     {
       "p": "Psychologiepraktijk Esther Boonk",
@@ -1310,7 +1310,7 @@
       "checked": true,
       "refreshState": "checked",
       "iText": "1–2 wk",
-      "checkedAt": "2026-12-23T16:12:45.795Z"
+      "checkedAt": "2026-12-23T16:14:19.711Z"
     },
     {
       "p": "at.zorg",
@@ -1337,7 +1337,7 @@
       "live": false,
       "checked": true,
       "refreshState": "checked",
-      "checkedAt": "2026-12-23T16:12:45.795Z"
+      "checkedAt": "2026-12-23T16:14:19.711Z"
     },
     {
       "p": "at.zorg",
@@ -1364,7 +1364,7 @@
       "checked": true,
       "refreshState": "updated",
       "iText": "> 6 mnd",
-      "checkedAt": "2026-12-23T16:12:45.795Z"
+      "checkedAt": "2026-12-23T16:14:19.678Z"
     },
     {
       "p": "HK Zorg",
@@ -1388,11 +1388,11 @@
       "k": "concrete",
       "s": "Gepubliceerde wachttijd tot intake: 12 weken.",
       "u": "https://www.hkzorg.nl/wachttijden",
-      "date": null,
+      "date": "2026-11-27",
       "live": true,
       "checked": true,
       "refreshState": "updated",
-      "checkedAt": "2026-12-23T16:12:45.797Z"
+      "checkedAt": "2026-12-23T16:14:19.679Z"
     },
     {
       "p": "HK Zorg",
@@ -1412,11 +1412,11 @@
       "k": "concrete",
       "s": "Gepubliceerde wachttijd tot intake: 8 weken.",
       "u": "https://www.hkzorg.nl/wachttijden",
-      "date": null,
+      "date": "2026-11-27",
       "live": true,
       "checked": true,
       "refreshState": "updated",
-      "checkedAt": "2026-12-23T16:12:45.797Z"
+      "checkedAt": "2026-12-23T16:14:19.679Z"
     },
     {
       "p": "Praktijk De Poel",
@@ -1446,12 +1446,12 @@
       "k": "concrete",
       "s": "Intake circa 2 weken; start begeleiding, behandeling en diagnostiek circa 12–16 weken.",
       "u": "https://www.praktijkdepoel.nl/werkwijze",
-      "date": null,
+      "date": "2026-11-22",
       "live": true,
       "checked": true,
       "refreshState": "updated",
       "iText": null,
-      "checkedAt": "2026-12-23T16:12:45.798Z"
+      "checkedAt": "2026-12-23T16:14:19.680Z"
     },
     {
       "p": "Praktijk De Poel",
@@ -1474,11 +1474,11 @@
       "k": "concrete",
       "s": "Gepubliceerde wachttijd voor thuiszitters en peergroepen: circa 1–2 weken.",
       "u": "https://www.praktijkdepoel.nl/werkwijze",
-      "date": null,
+      "date": "2026-11-22",
       "live": true,
       "checked": true,
       "refreshState": "updated",
-      "checkedAt": "2026-12-23T16:12:45.798Z"
+      "checkedAt": "2026-12-23T16:14:19.680Z"
     },
     {
       "p": "De Synergie",
@@ -1516,7 +1516,7 @@
       "live": false,
       "checked": true,
       "refreshState": "checked",
-      "checkedAt": "2026-12-23T16:12:45.805Z"
+      "checkedAt": "2026-12-23T16:14:19.711Z"
     },
     {
       "p": "De Synergie",
@@ -1554,7 +1554,7 @@
       "live": false,
       "checked": true,
       "refreshState": "checked",
-      "checkedAt": "2026-12-23T16:12:45.805Z"
+      "checkedAt": "2026-12-23T16:14:19.711Z"
     },
     {
       "p": "De Synergie",
@@ -1587,7 +1587,7 @@
       "live": false,
       "checked": true,
       "refreshState": "checked",
-      "checkedAt": "2026-12-23T16:12:45.806Z"
+      "checkedAt": "2026-12-23T16:14:19.711Z"
     },
     {
       "p": "De Synergie",
@@ -1620,7 +1620,7 @@
       "live": false,
       "checked": true,
       "refreshState": "checked",
-      "checkedAt": "2026-12-23T16:12:45.806Z"
+      "checkedAt": "2026-12-23T16:14:19.711Z"
     },
     {
       "p": "De Synergie",
@@ -1658,7 +1658,7 @@
       "live": false,
       "checked": true,
       "refreshState": "checked",
-      "checkedAt": "2026-12-23T16:12:45.806Z"
+      "checkedAt": "2026-12-23T16:14:19.711Z"
     },
     {
       "p": "De Synergie",
@@ -1696,7 +1696,7 @@
       "live": false,
       "checked": true,
       "refreshState": "checked",
-      "checkedAt": "2026-12-23T16:12:45.806Z"
+      "checkedAt": "2026-12-23T16:14:19.711Z"
     },
     {
       "p": "De Synergie",
@@ -1728,7 +1728,7 @@
       "live": false,
       "checked": true,
       "refreshState": "checked",
-      "checkedAt": "2026-12-23T16:12:45.806Z"
+      "checkedAt": "2026-12-23T16:14:19.711Z"
     },
     {
       "p": "HSK Enschede",
@@ -1754,7 +1754,7 @@
       "live": false,
       "checked": true,
       "refreshState": "checked",
-      "checkedAt": "2026-12-23T16:12:45.798Z",
+      "checkedAt": "2026-12-23T16:14:19.711Z",
       "iText": null,
       "bText": null
     },
@@ -1787,7 +1787,7 @@
       "live": true,
       "checked": true,
       "refreshState": "updated",
-      "checkedAt": "2026-12-23T16:12:45.800Z"
+      "checkedAt": "2026-12-23T16:14:19.683Z"
     },
     {
       "p": "Curess",
@@ -1813,7 +1813,7 @@
       "live": true,
       "checked": true,
       "refreshState": "updated",
-      "checkedAt": "2026-12-23T16:12:45.800Z"
+      "checkedAt": "2026-12-23T16:14:19.683Z"
     },
     {
       "p": "Praktijk Denktank",
@@ -1837,11 +1837,12 @@
       "s": "Kind en jeugd in Haaksbergen. De tweede termijn loopt vanaf de intake.",
       "u": "https://www.praktijkdenktank.nl/wachttijden",
       "date": "2026-12-18",
-      "live": false,
-      "checked": false,
-      "refreshState": "unavailable",
-      "checkedAt": "2026-12-19T10:45:27.944Z",
-      "manualAt": "2026-12-23"
+      "live": true,
+      "checked": true,
+      "refreshState": "updated",
+      "checkedAt": "2026-12-23T16:14:19.684Z",
+      "iText": null,
+      "bText": null
     },
     {
       "p": "Psychologische Dienstverlening IJsselgroep",
@@ -1868,7 +1869,7 @@
       "checked": true,
       "refreshState": "updated",
       "iText": null,
-      "checkedAt": "2026-12-23T16:12:45.801Z",
+      "checkedAt": "2026-12-23T16:14:19.684Z",
       "bText": "8 wk"
     },
     {
@@ -1898,7 +1899,7 @@
         "https://app.beschikbaarheidswijzer.nl/app/v3/dashboard?selregio=bswtwe"
       ],
       "iText": "Aanmeldstop",
-      "checkedAt": "2026-12-23T16:12:45.816Z"
+      "checkedAt": "2026-12-23T16:14:19.711Z"
     },
     {
       "p": "Jeugdx",
@@ -1926,7 +1927,7 @@
         "https://www.jeugdx.nl/",
         "https://app.beschikbaarheidswijzer.nl/app/v3/dashboard?selregio=bswtwe"
       ],
-      "checkedAt": "2026-12-23T16:12:45.816Z"
+      "checkedAt": "2026-12-23T16:14:19.711Z"
     },
     {
       "p": "Senzor",
@@ -1953,7 +1954,7 @@
         "https://senzor.nl/",
         "https://app.beschikbaarheidswijzer.nl/app/v3/dashboard?selregio=bswtwe"
       ],
-      "checkedAt": "2026-12-23T16:12:45.816Z"
+      "checkedAt": "2026-12-23T16:14:19.711Z"
     },
     {
       "p": "Psychomotorische Therapie Praktijk Enschede",
@@ -1986,7 +1987,7 @@
         "https://pmt-enschede.nl/",
         "https://app.beschikbaarheidswijzer.nl/app/v3/dashboard?selregio=bswtwe"
       ],
-      "checkedAt": "2026-12-23T16:12:45.817Z"
+      "checkedAt": "2026-12-23T16:14:19.711Z"
     },
     {
       "p": "Praktijk voor Orthopedagogiek 't Zeggelt",
@@ -2019,7 +2020,7 @@
         "Behandeling",
         "Begeleiding"
       ],
-      "checkedAt": "2026-12-23T16:12:45.817Z"
+      "checkedAt": "2026-12-23T16:14:19.711Z"
     },
     {
       "p": "Cuidate Jeugd",
@@ -2046,7 +2047,7 @@
         "https://www.cuidate.nl/",
         "https://app.beschikbaarheidswijzer.nl/app/v3/dashboard?selregio=bswtwe"
       ],
-      "checkedAt": "2026-12-23T16:12:45.817Z"
+      "checkedAt": "2026-12-23T16:14:19.711Z"
     },
     {
       "p": "MentalScope",
@@ -2084,7 +2085,7 @@
         "https://app.beschikbaarheidswijzer.nl/app/v3/dashboard?selregio=bswtwe"
       ],
       "bText": "≥ 20 wk",
-      "checkedAt": "2026-12-23T16:12:45.818Z"
+      "checkedAt": "2026-12-23T16:14:19.711Z"
     },
     {
       "p": "Stichting Pluryn",
@@ -2114,21 +2115,22 @@
         "Complexe meervoudige problematiek"
       ],
       "c": "Samen14/Jeugd",
-      "i": 26,
+      "i": 26.07,
       "b": null,
       "k": "concrete",
-      "s": "Pluryn publiceert voor Behandelcentrum Twente in Almelo circa 6 maanden tot intake; na intake kan het nog enkele weken duren tot behandeling.",
+      "s": "De exacte termijn hangt af van het gekozen zorgaanbod.",
       "u": "https://www.pluryn.nl/hoe-helpen-wij/wanneer-start-de-zorg",
-      "date": "2026-08-11",
-      "live": false,
+      "date": null,
+      "live": true,
       "checked": true,
-      "refreshState": "checked",
+      "refreshState": "updated",
       "us": [
         "https://www.pluryn.nl/hoe-helpen-wij/wanneer-start-de-zorg",
         "https://app.beschikbaarheidswijzer.nl/app/v3/dashboard?selregio=bswtwe"
       ],
       "iText": "6 mnd",
-      "checkedAt": "2026-12-23T16:12:45.813Z"
+      "checkedAt": "2026-12-23T16:14:19.698Z",
+      "bText": null
     },
     {
       "p": "Praktijk Forza B.V.",
@@ -2157,7 +2159,7 @@
       "checked": true,
       "refreshState": "updated",
       "iText": null,
-      "checkedAt": "2026-12-23T16:12:45.803Z"
+      "checkedAt": "2026-12-23T16:14:19.687Z"
     },
     {
       "p": "Praktijk Forza B.V.",
@@ -2192,7 +2194,7 @@
       "checked": true,
       "refreshState": "updated",
       "iText": null,
-      "checkedAt": "2026-12-23T16:12:45.803Z"
+      "checkedAt": "2026-12-23T16:14:19.687Z"
     },
     {
       "p": "Praktijk Forza B.V.",
@@ -2219,7 +2221,7 @@
       "checked": true,
       "refreshState": "updated",
       "iText": null,
-      "checkedAt": "2026-12-23T16:12:45.803Z"
+      "checkedAt": "2026-12-23T16:14:19.687Z"
     },
     {
       "p": "Praktijk Forza B.V.",
@@ -2247,7 +2249,7 @@
       "checked": true,
       "refreshState": "updated",
       "iText": null,
-      "checkedAt": "2026-12-23T16:12:45.803Z"
+      "checkedAt": "2026-12-23T16:14:19.687Z"
     },
     {
       "p": "Reggedok",
@@ -2272,7 +2274,7 @@
       "checked": true,
       "refreshState": "updated",
       "iText": null,
-      "checkedAt": "2026-12-23T16:12:45.805Z"
+      "checkedAt": "2026-12-23T16:14:19.688Z"
     },
     {
       "p": "Reggedok",
@@ -2298,7 +2300,7 @@
       "live": true,
       "checked": true,
       "refreshState": "updated",
-      "checkedAt": "2026-12-23T16:12:45.805Z"
+      "checkedAt": "2026-12-23T16:14:19.688Z"
     },
     {
       "p": "Reggedok",
@@ -2324,7 +2326,7 @@
       "live": true,
       "checked": true,
       "refreshState": "updated",
-      "checkedAt": "2026-12-23T16:12:45.805Z"
+      "checkedAt": "2026-12-23T16:14:19.688Z"
     },
     {
       "p": "Reggedok",
@@ -2349,7 +2351,7 @@
       "live": true,
       "checked": true,
       "refreshState": "updated",
-      "checkedAt": "2026-12-23T16:12:45.805Z"
+      "checkedAt": "2026-12-23T16:14:19.688Z"
     },
     {
       "p": "Reggedok",
@@ -2374,7 +2376,7 @@
       "live": false,
       "checked": true,
       "refreshState": "checked",
-      "checkedAt": "2026-12-23T16:12:45.805Z"
+      "checkedAt": "2026-12-23T16:14:19.711Z"
     },
     {
       "p": "Reggedok",
@@ -2399,7 +2401,7 @@
       "checked": true,
       "refreshState": "updated",
       "iText": null,
-      "checkedAt": "2026-12-23T16:12:45.805Z"
+      "checkedAt": "2026-12-23T16:14:19.688Z"
     },
     {
       "p": "Reggedok",
@@ -2424,7 +2426,7 @@
       "live": false,
       "checked": true,
       "refreshState": "checked",
-      "checkedAt": "2026-12-23T16:12:45.805Z"
+      "checkedAt": "2026-12-23T16:14:19.711Z"
     },
     {
       "p": "Reggedok",
@@ -2450,7 +2452,7 @@
       "live": false,
       "checked": true,
       "refreshState": "checked",
-      "checkedAt": "2026-12-23T16:12:45.805Z"
+      "checkedAt": "2026-12-23T16:14:19.711Z"
     },
     {
       "p": "Reggedok",
@@ -2475,7 +2477,7 @@
       "live": false,
       "checked": true,
       "refreshState": "checked",
-      "checkedAt": "2026-12-23T16:12:45.805Z"
+      "checkedAt": "2026-12-23T16:14:19.711Z"
     },
     {
       "p": "TUORO Zorg B.V.",
@@ -2514,7 +2516,7 @@
         "https://tuoro.nl/",
         "https://app.beschikbaarheidswijzer.nl/app/v3/dashboard?selregio=bswtwe"
       ],
-      "checkedAt": "2026-12-23T16:12:45.818Z"
+      "checkedAt": "2026-12-23T16:14:19.711Z"
     },
     {
       "p": "Helderzorg B.V.",
@@ -2549,7 +2551,7 @@
         "https://www.helderzorg.nl/ambulante-jeugdhulp/",
         "https://app.beschikbaarheidswijzer.nl/app/v3/dashboard?selregio=bswtwe"
       ],
-      "checkedAt": "2026-12-23T16:12:45.818Z"
+      "checkedAt": "2026-12-23T16:14:19.711Z"
     },
     {
       "p": "Het Huis van de Straat B.V.",
@@ -2581,7 +2583,7 @@
         "https://hethuisvandestraat.nl/",
         "https://app.beschikbaarheidswijzer.nl/app/v3/dashboard?selregio=bswtwe"
       ],
-      "checkedAt": "2026-12-23T16:12:45.819Z"
+      "checkedAt": "2026-12-23T16:14:19.711Z"
     },
     {
       "p": "Ambiq",
@@ -2615,7 +2617,7 @@
       "live": true,
       "checked": true,
       "refreshState": "updated",
-      "checkedAt": "2026-12-23T16:12:45.806Z"
+      "checkedAt": "2026-12-23T16:14:19.690Z"
     },
     {
       "p": "Ambiq",
@@ -2648,7 +2650,7 @@
       "live": false,
       "checked": true,
       "refreshState": "checked",
-      "checkedAt": "2026-12-23T16:12:45.806Z"
+      "checkedAt": "2026-12-23T16:14:19.711Z"
     },
     {
       "p": "Ambiq",
@@ -2681,7 +2683,7 @@
       "live": false,
       "checked": true,
       "refreshState": "checked",
-      "checkedAt": "2026-12-23T16:12:45.806Z"
+      "checkedAt": "2026-12-23T16:14:19.711Z"
     },
     {
       "p": "Ambiq",
@@ -2714,7 +2716,7 @@
       "live": false,
       "checked": true,
       "refreshState": "checked",
-      "checkedAt": "2026-12-23T16:12:45.806Z"
+      "checkedAt": "2026-12-23T16:14:19.711Z"
     },
     {
       "p": "Ambiq",
@@ -2748,7 +2750,7 @@
       "live": false,
       "checked": true,
       "refreshState": "checked",
-      "checkedAt": "2026-12-23T16:12:45.806Z"
+      "checkedAt": "2026-12-23T16:14:19.711Z"
     },
     {
       "p": "Ambiq",
@@ -2781,7 +2783,7 @@
       "live": false,
       "checked": true,
       "refreshState": "checked",
-      "checkedAt": "2026-12-23T16:12:45.806Z"
+      "checkedAt": "2026-12-23T16:14:19.711Z"
     },
     {
       "p": "Ambiq",
@@ -2814,7 +2816,7 @@
       "live": false,
       "checked": true,
       "refreshState": "checked",
-      "checkedAt": "2026-12-23T16:12:45.806Z"
+      "checkedAt": "2026-12-23T16:14:19.711Z"
     },
     {
       "p": "Ambiq",
@@ -2847,7 +2849,7 @@
       "live": false,
       "checked": true,
       "refreshState": "checked",
-      "checkedAt": "2026-12-23T16:12:45.806Z"
+      "checkedAt": "2026-12-23T16:14:19.711Z"
     },
     {
       "p": "Ambiq",
@@ -2885,7 +2887,7 @@
       "live": false,
       "checked": true,
       "refreshState": "checked",
-      "checkedAt": "2026-12-23T16:12:45.806Z"
+      "checkedAt": "2026-12-23T16:14:19.711Z"
     },
     {
       "p": "Ambiq",
@@ -2919,7 +2921,7 @@
       "live": false,
       "checked": true,
       "refreshState": "checked",
-      "checkedAt": "2026-12-23T16:12:45.806Z"
+      "checkedAt": "2026-12-23T16:14:19.711Z"
     },
     {
       "p": "Ambiq",
@@ -2952,7 +2954,7 @@
       "live": false,
       "checked": true,
       "refreshState": "checked",
-      "checkedAt": "2026-12-23T16:12:45.806Z"
+      "checkedAt": "2026-12-23T16:14:19.711Z"
     },
     {
       "p": "Ambiq",
@@ -2986,7 +2988,7 @@
       "live": false,
       "checked": true,
       "refreshState": "checked",
-      "checkedAt": "2026-12-23T16:12:45.806Z"
+      "checkedAt": "2026-12-23T16:14:19.711Z"
     },
     {
       "p": "Ambiq",
@@ -3025,7 +3027,7 @@
       "live": false,
       "checked": true,
       "refreshState": "checked",
-      "checkedAt": "2026-12-23T16:12:45.806Z"
+      "checkedAt": "2026-12-23T16:14:19.711Z"
     },
     {
       "p": "Ambiq",
@@ -3059,7 +3061,7 @@
       "live": false,
       "checked": true,
       "refreshState": "checked",
-      "checkedAt": "2026-12-23T16:12:45.806Z"
+      "checkedAt": "2026-12-23T16:14:19.711Z"
     },
     {
       "p": "Ambiq",
@@ -3093,7 +3095,7 @@
       "live": false,
       "checked": true,
       "refreshState": "checked",
-      "checkedAt": "2026-12-23T16:12:45.806Z"
+      "checkedAt": "2026-12-23T16:14:19.711Z"
     },
     {
       "p": "Ambiq",
@@ -3125,7 +3127,7 @@
       "live": false,
       "checked": true,
       "refreshState": "checked",
-      "checkedAt": "2026-12-23T16:12:45.806Z"
+      "checkedAt": "2026-12-23T16:14:19.711Z"
     },
     {
       "p": "Stichting Pactum",
@@ -3161,7 +3163,7 @@
         "https://www.pactum.org/",
         "https://app.beschikbaarheidswijzer.nl/app/v3/dashboard?selregio=bswtwe"
       ],
-      "checkedAt": "2026-12-23T16:12:45.819Z"
+      "checkedAt": "2026-12-23T16:14:19.711Z"
     },
     {
       "p": "Stichting Timon",
@@ -3191,7 +3193,7 @@
         "https://www.timon.nl/",
         "https://app.beschikbaarheidswijzer.nl/app/v3/dashboard?selregio=bswtwe"
       ],
-      "checkedAt": "2026-12-23T16:12:45.819Z"
+      "checkedAt": "2026-12-23T16:14:19.711Z"
     },
     {
       "p": "Stichting Woonbegeleiding Jong Volwassenen",
@@ -3221,7 +3223,7 @@
         "https://www.samen14.nl/",
         "https://app.beschikbaarheidswijzer.nl/app/v3/dashboard?selregio=bswtwe"
       ],
-      "checkedAt": "2026-12-23T16:12:45.820Z"
+      "checkedAt": "2026-12-23T16:14:19.711Z"
     },
     {
       "p": "Praktijk Juno",
@@ -3254,7 +3256,7 @@
       "live": true,
       "checked": true,
       "refreshState": "updated",
-      "checkedAt": "2026-12-23T16:12:45.778Z",
+      "checkedAt": "2026-12-23T16:14:19.661Z",
       "iText": null
     },
     {
@@ -3283,7 +3285,7 @@
       "live": true,
       "checked": true,
       "refreshState": "updated",
-      "checkedAt": "2026-12-23T16:12:45.777Z",
+      "checkedAt": "2026-12-23T16:14:19.661Z",
       "bText": "12–16 wk"
     },
     {
@@ -3319,7 +3321,7 @@
       "live": false,
       "checked": true,
       "refreshState": "checked",
-      "checkedAt": "2026-12-23T16:12:45.820Z"
+      "checkedAt": "2026-12-23T16:14:19.711Z"
     },
     {
       "p": "Behandelcentrum Twente",
@@ -3362,7 +3364,7 @@
       "checked": true,
       "refreshState": "checked",
       "iText": "Korte aanmeldstop",
-      "checkedAt": "2026-12-23T16:12:45.820Z"
+      "checkedAt": "2026-12-23T16:14:19.711Z"
     },
     {
       "p": "Richelle Horstman Orthopedagogiek",
@@ -3424,7 +3426,7 @@
       "live": false,
       "checked": true,
       "refreshState": "checked",
-      "checkedAt": "2026-12-23T16:12:45.820Z"
+      "checkedAt": "2026-12-23T16:14:19.711Z"
     },
     {
       "p": "Psychologische Dienstverlening IJsselgroep",
@@ -3451,7 +3453,7 @@
       "checked": true,
       "refreshState": "updated",
       "iText": null,
-      "checkedAt": "2026-12-23T16:12:45.801Z",
+      "checkedAt": "2026-12-23T16:14:19.685Z",
       "bText": "10 wk"
     },
     {
@@ -3479,7 +3481,7 @@
       "checked": true,
       "refreshState": "updated",
       "iText": null,
-      "checkedAt": "2026-12-23T16:12:45.802Z",
+      "checkedAt": "2026-12-23T16:14:19.685Z",
       "bText": "10 wk"
     },
     {
@@ -3511,7 +3513,7 @@
       "live": false,
       "checked": true,
       "refreshState": "checked",
-      "checkedAt": "2026-12-23T16:12:45.820Z"
+      "checkedAt": "2026-12-23T16:14:19.711Z"
     },
     {
       "p": "De Twentse Zorgcentra",
@@ -3544,7 +3546,7 @@
       "checked": true,
       "refreshState": "checked",
       "bText": "Meestal korte termijn",
-      "checkedAt": "2026-12-23T16:12:45.821Z"
+      "checkedAt": "2026-12-23T16:14:19.711Z"
     },
     {
       "p": "Mentaal Losser",
@@ -3575,7 +3577,7 @@
       "live": false,
       "checked": true,
       "refreshState": "checked",
-      "checkedAt": "2026-12-23T16:12:45.810Z"
+      "checkedAt": "2026-12-23T16:14:19.711Z"
     },
     {
       "p": "Mentaal Losser",
@@ -3605,7 +3607,7 @@
       "live": false,
       "checked": true,
       "refreshState": "checked",
-      "checkedAt": "2026-12-23T16:12:45.810Z"
+      "checkedAt": "2026-12-23T16:14:19.711Z"
     },
     {
       "p": "Juventas",
@@ -3641,7 +3643,7 @@
       "live": false,
       "checked": true,
       "refreshState": "checked",
-      "checkedAt": "2026-12-23T16:12:45.811Z"
+      "checkedAt": "2026-12-23T16:14:19.711Z"
     },
     {
       "p": "MUZIKO",
@@ -3675,7 +3677,7 @@
       "live": true,
       "checked": true,
       "refreshState": "updated",
-      "checkedAt": "2026-12-23T16:12:45.811Z"
+      "checkedAt": "2026-12-23T16:14:19.695Z"
     },
     {
       "p": "PMT De Rots",
@@ -3706,7 +3708,7 @@
       "live": true,
       "checked": true,
       "refreshState": "updated",
-      "checkedAt": "2026-12-23T16:12:45.812Z"
+      "checkedAt": "2026-12-23T16:14:19.696Z"
     },
     {
       "p": "Doe Therapie",
@@ -3739,7 +3741,7 @@
       "live": false,
       "checked": true,
       "refreshState": "checked",
-      "checkedAt": "2026-12-23T16:12:45.812Z"
+      "checkedAt": "2026-12-23T16:14:19.711Z"
     },
     {
       "p": "Ineke KleinJan Praktijk voor Beeldende Therapie",
@@ -3771,7 +3773,7 @@
       "live": false,
       "checked": true,
       "refreshState": "checked",
-      "checkedAt": "2026-12-23T16:12:45.821Z"
+      "checkedAt": "2026-12-23T16:14:19.711Z"
     },
     {
       "p": "Het Speelbos",
@@ -3802,7 +3804,7 @@
       "checked": true,
       "refreshState": "updated",
       "bText": null,
-      "checkedAt": "2026-12-23T16:12:45.813Z"
+      "checkedAt": "2026-12-23T16:14:19.696Z"
     },
     {
       "p": "Eenstapjeverder",
@@ -3835,7 +3837,7 @@
       "live": false,
       "checked": true,
       "refreshState": "checked",
-      "checkedAt": "2026-12-23T16:12:45.821Z"
+      "checkedAt": "2026-12-23T16:14:19.711Z"
     },
     {
       "p": "Praktijk Mio-Mondo",
@@ -3870,7 +3872,7 @@
       "live": false,
       "checked": true,
       "refreshState": "checked",
-      "checkedAt": "2026-12-23T16:12:45.822Z"
+      "checkedAt": "2026-12-23T16:14:19.711Z"
     },
     {
       "p": "Psychotherapiepraktijk Olthof",
@@ -3907,7 +3909,7 @@
       "live": true,
       "checked": true,
       "refreshState": "updated",
-      "checkedAt": "2026-12-23T16:12:45.813Z"
+      "checkedAt": "2026-12-23T16:14:19.697Z"
     },
     {
       "p": "Limpers Pedagogisch Advies",
@@ -3945,7 +3947,7 @@
       "live": false,
       "checked": true,
       "refreshState": "checked",
-      "checkedAt": "2026-12-23T16:12:45.822Z"
+      "checkedAt": "2026-12-23T16:14:19.711Z"
     },
     {
       "p": "Beweegkracht PMT",
@@ -3978,7 +3980,7 @@
       "live": false,
       "checked": true,
       "refreshState": "checked",
-      "checkedAt": "2026-12-23T16:12:45.808Z"
+      "checkedAt": "2026-12-23T16:14:19.711Z"
     },
     {
       "p": "Muzizo",
@@ -4012,7 +4014,7 @@
       "live": false,
       "checked": true,
       "refreshState": "checked",
-      "checkedAt": "2026-12-23T16:12:45.808Z"
+      "checkedAt": "2026-12-23T16:14:19.711Z"
     },
     {
       "p": "Oude Egberink PMT",
@@ -4047,7 +4049,7 @@
       "checked": true,
       "refreshState": "checked",
       "bText": "Beschikbaarheid maatwerk",
-      "checkedAt": "2026-12-23T16:12:45.809Z"
+      "checkedAt": "2026-12-23T16:14:19.711Z"
     },
     {
       "p": "Samensterk-PMT",
@@ -4081,7 +4083,7 @@
       "live": true,
       "checked": true,
       "refreshState": "updated",
-      "checkedAt": "2026-12-23T16:12:45.807Z"
+      "checkedAt": "2026-12-23T16:14:19.691Z"
     },
     {
       "p": "Praktijk Muziek&Meer",
@@ -4113,7 +4115,7 @@
       "live": false,
       "checked": true,
       "refreshState": "checked",
-      "checkedAt": "2026-12-23T16:12:45.809Z"
+      "checkedAt": "2026-12-23T16:14:19.711Z"
     },
     {
       "p": "Kinderspel Twente",
@@ -4144,7 +4146,7 @@
       "live": false,
       "checked": true,
       "refreshState": "checked",
-      "checkedAt": "2026-12-23T16:12:45.822Z"
+      "checkedAt": "2026-12-23T16:14:19.711Z"
     },
     {
       "p": "Spel- en Tekentherapie Geri Arentsen",
@@ -4176,7 +4178,7 @@
       "live": false,
       "checked": true,
       "refreshState": "checked",
-      "checkedAt": "2026-12-23T16:12:45.822Z"
+      "checkedAt": "2026-12-23T16:14:19.711Z"
     },
     {
       "p": "Speltherapie de Speelvijver",
@@ -4209,7 +4211,7 @@
       "live": false,
       "checked": true,
       "refreshState": "checked",
-      "checkedAt": "2026-12-23T16:12:45.823Z"
+      "checkedAt": "2026-12-23T16:14:19.711Z"
     },
     {
       "p": "PMKT Carry Lubbers",
@@ -4241,7 +4243,7 @@
       "live": false,
       "checked": true,
       "refreshState": "checked",
-      "checkedAt": "2026-12-23T16:12:45.823Z"
+      "checkedAt": "2026-12-23T16:14:19.711Z"
     },
     {
       "date": "2026-08-11",
@@ -4268,7 +4270,7 @@
       ],
       "b": 26,
       "s": "Actuele wachttijd Speltherapie Almelo: 26 weken.",
-      "checkedAt": "2026-12-23T16:12:45.825Z"
+      "checkedAt": "2026-12-23T16:14:19.711Z"
     },
     {
       "date": "2026-08-11",
@@ -4295,7 +4297,7 @@
       ],
       "b": 26,
       "s": "Actuele wachttijd Speltherapie Enschede: 26 weken.",
-      "checkedAt": "2026-12-23T16:12:45.825Z"
+      "checkedAt": "2026-12-23T16:14:19.711Z"
     },
     {
       "date": "2026-08-11",
@@ -4322,7 +4324,7 @@
       ],
       "b": 12,
       "s": "Actuele wachttijd Speltherapie Oldenzaal: 12 weken.",
-      "checkedAt": "2026-12-23T16:12:45.825Z"
+      "checkedAt": "2026-12-23T16:14:19.711Z"
     },
     {
       "date": "2026-08-11",
@@ -4349,7 +4351,7 @@
       ],
       "b": 12,
       "s": "Actuele wachttijd PMT Oldenzaal: 12 weken.",
-      "checkedAt": "2026-12-23T16:12:45.825Z"
+      "checkedAt": "2026-12-23T16:14:19.711Z"
     },
     {
       "date": "2026-08-11",
@@ -4377,7 +4379,7 @@
       "b": 21.7,
       "bText": "4–6 mnd",
       "s": "De Korenschoof publiceert voor diagnostiek 4–6 maanden.",
-      "checkedAt": "2026-12-23T16:12:45.825Z"
+      "checkedAt": "2026-12-23T16:14:19.711Z"
     },
     {
       "date": "2026-08-11",
@@ -4405,7 +4407,7 @@
       "b": 4,
       "bText": "< 4 wk",
       "s": "De Korenschoof publiceert voor behandeling minder dan 4 weken.",
-      "checkedAt": "2026-12-23T16:12:45.825Z"
+      "checkedAt": "2026-12-23T16:14:19.711Z"
     },
     {
       "date": "2026-08-11",
@@ -4433,7 +4435,7 @@
       "b": 4,
       "bText": "< 4 wk",
       "s": "De Korenschoof publiceert voor traumabehandeling minder dan 4 weken.",
-      "checkedAt": "2026-12-23T16:12:45.825Z"
+      "checkedAt": "2026-12-23T16:14:19.711Z"
     },
     {
       "date": "2026-08-11",
@@ -4464,7 +4466,7 @@
       "b": 7,
       "bText": "6–8 wk",
       "s": "Algemene aanmeldwachttijd: 4 weken; behandelwachttijd daarna: 6–8 weken.",
-      "checkedAt": "2026-12-23T16:12:45.825Z"
+      "checkedAt": "2026-12-23T16:14:19.711Z"
     },
     {
       "date": "2026-10-21",
@@ -4495,7 +4497,7 @@
       "b": 5,
       "bText": "4–6 wk",
       "s": "InZicht Twente publiceert voor gezinsbehandeling 4–6 weken.",
-      "checkedAt": "2026-12-23T16:12:45.799Z"
+      "checkedAt": "2026-12-23T16:14:19.711Z"
     },
     {
       "date": "2026-10-21",
@@ -4534,7 +4536,7 @@
       "b": 13.035,
       "bText": "3 mnd",
       "s": "InZicht Twente publiceert voor diagnostiek en therapie circa 3 maanden.",
-      "checkedAt": "2026-12-23T16:12:45.799Z"
+      "checkedAt": "2026-12-23T16:14:19.711Z"
     },
     {
       "date": null,
@@ -4561,13 +4563,13 @@
       "k": "concrete",
       "s": "InZicht streeft er bij Ambulante Spoedhulp naar binnen 24 uur te starten.",
       "u": "https://www.inzichttwente.nl/ambulante-spoedhulp/",
-      "checkedAt": "2026-12-23T16:12:45.799Z"
+      "checkedAt": "2026-12-23T16:14:19.682Z"
     },
     {
-      "date": "2026-08-11",
-      "live": false,
+      "date": null,
+      "live": true,
       "checked": true,
-      "refreshState": "checked",
+      "refreshState": "updated",
       "p": "Instituut Nijenkamp",
       "l": "Almelo / Twente",
       "d": "Jeugd",
@@ -4588,15 +4590,18 @@
         "ADHD / ADD",
         "Gedragsproblemen"
       ],
-      "b": 8,
-      "s": "Gepubliceerde behandelingswachttijd GGZ: 8 weken.",
-      "checkedAt": "2026-12-23T16:12:45.826Z"
+      "b": 6,
+      "s": "Termijn voor GGZ behandeling.",
+      "checkedAt": "2026-12-23T16:14:19.711Z",
+      "i": null,
+      "iText": null,
+      "bText": "6 wk"
     },
     {
-      "date": "2026-08-11",
-      "live": false,
+      "date": null,
+      "live": true,
       "checked": true,
-      "refreshState": "checked",
+      "refreshState": "updated",
       "p": "Instituut Nijenkamp",
       "l": "Almelo / Twente",
       "d": "Jeugd",
@@ -4616,9 +4621,12 @@
         "Autisme / ASS",
         "ADHD / ADD"
       ],
-      "i": 12,
-      "s": "Gepubliceerde aanmeldingswachttijd diagnostiek: 12 weken.",
-      "checkedAt": "2026-12-23T16:12:45.826Z"
+      "i": 12.5,
+      "s": "Termijn voor GGZ diagnostiek.",
+      "checkedAt": "2026-12-23T16:14:19.711Z",
+      "b": null,
+      "iText": "12–13 wk",
+      "bText": null
     },
     {
       "date": "2026-08-11",
@@ -4648,7 +4656,7 @@
       "b": 6,
       "bText": "6 wk na diagnostiek",
       "s": "Screening binnen 4 weken; onderzoek 6 weken na goedkeuring dossier; behandeling 6 weken na afronding diagnostiek.",
-      "checkedAt": "2026-12-23T16:12:45.826Z"
+      "checkedAt": "2026-12-23T16:14:19.711Z"
     },
     {
       "date": "2026-08-11",
@@ -4677,7 +4685,7 @@
       "i": 2,
       "b": 4,
       "s": "Intake binnen 2 weken; begeleiding binnen 4 weken.",
-      "checkedAt": "2026-12-23T16:12:45.826Z"
+      "checkedAt": "2026-12-23T16:14:19.711Z"
     },
     {
       "p": "DOPPA zorg",
@@ -4705,7 +4713,7 @@
       "checked": true,
       "refreshState": "updated",
       "iText": "3 mnd",
-      "checkedAt": "2026-12-23T16:12:45.779Z",
+      "checkedAt": "2026-12-23T16:14:19.663Z",
       "bText": null
     },
     {
@@ -4732,7 +4740,7 @@
       "checked": true,
       "refreshState": "updated",
       "iText": "3–6 mnd",
-      "checkedAt": "2026-12-23T16:12:45.779Z",
+      "checkedAt": "2026-12-23T16:14:19.663Z",
       "bText": null
     },
     {
@@ -4761,7 +4769,7 @@
       "live": true,
       "checked": true,
       "refreshState": "updated",
-      "checkedAt": "2026-12-23T16:12:45.779Z",
+      "checkedAt": "2026-12-23T16:14:19.663Z",
       "iText": "12 mnd",
       "bText": null
     },
@@ -4791,7 +4799,7 @@
       "checked": true,
       "refreshState": "updated",
       "iText": "3 mnd",
-      "checkedAt": "2026-12-23T16:12:45.779Z",
+      "checkedAt": "2026-12-23T16:14:19.663Z",
       "bText": null
     },
     {
@@ -4818,7 +4826,7 @@
       "checked": true,
       "refreshState": "updated",
       "iText": "3–6 mnd",
-      "checkedAt": "2026-12-23T16:12:45.779Z",
+      "checkedAt": "2026-12-23T16:14:19.663Z",
       "bText": null
     },
     {
@@ -4847,11 +4855,11 @@
       "live": true,
       "checked": true,
       "refreshState": "updated",
-      "checkedAt": "2026-12-23T16:12:45.779Z",
+      "checkedAt": "2026-12-23T16:14:19.663Z",
       "iText": "12 mnd",
       "bText": null
     }
   ],
-  "summary": "74 bronpagina’s benaderd. 51 regels zijn uitgelezen; overige opgehaalde pagina’s zijn gecontroleerd zonder onzekere waarden te overschrijven.",
-  "report": "✓ Juno Onderzoek: 1 regel(s) bijgewerkt\n✓ Juno Behandeling: 1 regel(s) bijgewerkt\n✓ DOPPA Enschede Jeugd Individuele behandeling (o.a. EMDR/schema): 1 regel(s) bijgewerkt\n✓ DOPPA Enschede Jeugd Diagnostiek: 1 regel(s) bijgewerkt\n✓ DOPPA Enschede Volwassenen Behandeling en diagnostiek volwassenen: 1 regel(s) bijgewerkt\n✓ DOPPA Oldenzaal Jeugd Individuele behandeling (o.a. EMDR/schema): 1 regel(s) bijgewerkt\n✓ DOPPA Oldenzaal Jeugd Diagnostiek: 1 regel(s) bijgewerkt\n✓ DOPPA Oldenzaal Volwassenen Behandeling en diagnostiek volwassenen: 1 regel(s) bijgewerkt\n✓ DOPPA Almelo Jeugd Individuele behandeling (o.a. EMDR/schema): 1 regel(s) bijgewerkt\n✓ DOPPA Almelo Jeugd Diagnostiek: 1 regel(s) bijgewerkt\n✓ DOPPA Almelo Volwassenen Behandeling en diagnostiek volwassenen: 1 regel(s) bijgewerkt\n✓ Youz poli Twente Jeugd: 1 regel(s) bijgewerkt\n✓ Youz IMH Jeugd: 1 regel(s) bijgewerkt\n✓ Youz i-psy Jeugd en Gezin Jeugd: 1 regel(s) bijgewerkt\n✓ Youz poli Twente Volwassenen: 1 regel(s) bijgewerkt\n✓ Accare Hengelo: 1 regel(s) bijgewerkt\n✓ ZMTwente: 2 regel(s) bijgewerkt\n✓ Mediant Depressieve-stemmingsstoornissen: 1 regel(s) bijgewerkt\n✓ Mediant Eetstoornissen / BalanZ: 1 regel(s) bijgewerkt\n✓ Mediant Persoonlijkheidsstoornissen: 1 regel(s) bijgewerkt\n✓ Jarabee Individuele behandeling: 1 regel(s) bijgewerkt\n✓ Jarabee IAG: 1 regel(s) bijgewerkt\n✓ Tactus Enschede: 2 regel(s) bijgewerkt\n✓ at.zorg volwassenen: 1 regel(s) bijgewerkt\n✓ HK Zorg diagnostiek/behandeling: 1 regel(s) bijgewerkt\n✓ HK Zorg medicatie: 1 regel(s) bijgewerkt\n✓ Praktijk De Poel regulier: 1 regel(s) bijgewerkt\n✓ Praktijk De Poel thuiszitters: 1 regel(s) bijgewerkt\n✓ InZicht spoed: 1 regel(s) bijgewerkt\n✓ Curess regulier: 1 regel(s) bijgewerkt\n✓ Curess spoed: 1 regel(s) bijgewerkt\n✓ IJsselgroep Twente Jeugd-GGZ: 1 regel(s) bijgewerkt\n✓ IJsselgroep Twente Dyslexiediagnostiek: 1 regel(s) bijgewerkt\n✓ IJsselgroep Twente Dyslexiebehandeling: 1 regel(s) bijgewerkt\n✓ Forza Diagnostiek: 1 regel(s) bijgewerkt\n✓ Forza Individuele behandeling: 1 regel(s) bijgewerkt\n✓ Forza Gezinsbehandeling: 1 regel(s) bijgewerkt\n✓ Forza Individuele begeleiding: 1 regel(s) bijgewerkt\n✓ Reggedok Individuele begeleiding: 1 regel(s) bijgewerkt\n✓ Reggedok Muziektherapie: 1 regel(s) bijgewerkt\n✓ Reggedok Psychomotorische therapie Rijssen-Holten: 1 regel(s) bijgewerkt\n✓ Reggedok Psychomotorische therapie Hof van Twente: 1 regel(s) bijgewerkt\n✓ Reggedok Systeemtherapie: 1 regel(s) bijgewerkt\n• Ambiq: therapie- en productaanbod gecontroleerd; geen onbetrouwbare productspecifieke getallen overgenomen.\n✓ Ambiq spoed: 1 regel(s) bijgewerkt\n• Beschikbaarheidswijzer Twente: categorieën en zorgvormen gecontroleerd. Alleen eenduidig aan een aanbieder/product gekoppelde waarden worden overgenomen.\n✓ Samensterk-PMT: 1 regel(s) bijgewerkt\n✓ MUZIKO: 1 regel(s) bijgewerkt\n✓ PMT De Rots: 1 regel(s) bijgewerkt\n✓ Het Speelbos: 1 regel(s) bijgewerkt\n✓ Psychotherapiepraktijk Olthof: 1 regel(s) bijgewerkt\n• Pluryn: gecontroleerd; geen uniforme openbare termijn\n• Boncura — niet opnieuw bevestigd: Enschede / Jeugd, Enschede / Volwassenen\n• Helios / KIDSclinic — niet opnieuw bevestigd: Enschede / Jeugd\n• Karakter — niet opnieuw bevestigd: Enschede / Jeugd\n• Dimencegroep — niet opnieuw bevestigd: Twente / 24-uurs crisisbereikbaarheid Jeugd-GGZ\n• Mediant — niet opnieuw bevestigd: Enschede / Twente / Crisis / spoedaanmelding, Enschede/Twente / Volwassenen, Enschede/Twente / Volwassenen, Enschede/Twente / Volwassenen, Enschede/Twente / Volwassenen, Enschede/Twente / Volwassenen, Enschede/Twente / Volwassenen, Enschede/Twente / Volwassenen\n• Mediant Centrum voor Jeugd — niet opnieuw bevestigd: Enschede / Jeugd\n• Jarabee — niet opnieuw bevestigd: Twente / Behandelgroep, Twente / Driemilieusvoorziening, Twente / Pleeggezin, Twente / Gezinshuis, Twente / Onderzoek en diagnostiek, Twente / Ambulante crisiszorg, Twente / Crisisverblijf, Twente / Crisispleegzorg\n• Aveleijn — niet opnieuw bevestigd: Enschede / Twente / Jeugd\n• Instituut van der Stam — niet opnieuw bevestigd: Enschede / Jeugd, Enschede / Volwassenen\n• Psychologiepraktijk Esther Boonk — niet opnieuw bevestigd: Enschede / Jeugd, Enschede / Volwassenen\n• at.zorg — niet opnieuw bevestigd: Enschede / Jeugd\n• De Synergie — niet opnieuw bevestigd: Losser / Behandeling jeugd, Vriezenveen / Behandeling jeugd, Losser / Diagnostiek, Vriezenveen / Diagnostiek, Losser / Behandeling volwassenen, Vriezenveen / Behandeling volwassenen, Twente / ambulant thuis / Ambulante begeleiding Jeugdwet\n• HSK Enschede — niet opnieuw bevestigd: Enschede / Volwassenen\n• Praktijk Denktank — niet opnieuw bevestigd: Haaksbergen / Jeugd\n• Pienter&Co — niet opnieuw bevestigd: Twente / Jeugd\n• Jeugdx — niet opnieuw bevestigd: Twente / Jeugd\n• Senzor — niet opnieuw bevestigd: Twente / Jeugd\n• Psychomotorische Therapie Praktijk Enschede — niet opnieuw bevestigd: Enschede / Jeugd\n• Praktijk voor Orthopedagogiek 't Zeggelt — niet opnieuw bevestigd: Enschede / Diagnostiek, behandeling en begeleiding\n• Cuidate Jeugd — niet opnieuw bevestigd: Twente / Jeugd\n• MentalScope — niet opnieuw bevestigd: Twente / Jeugd\n• Stichting Pluryn — niet opnieuw bevestigd: Almelo / Twente / Jeugd\n• Reggedok — niet opnieuw bevestigd: Twente / Sensorische integratietherapie, Twente / Beeldende therapie, Twente / Psychologische behandeling, Twente / Diagnostiek\n• TUORO Zorg B.V. — niet opnieuw bevestigd: Alle 14 Twentse gemeenten / Jeugd\n• Helderzorg B.V. — niet opnieuw bevestigd: Enschede / Twente / Jeugd\n• Het Huis van de Straat B.V. — niet opnieuw bevestigd: Denekamp / Jeugd\n• Ambiq — niet opnieuw bevestigd: Enschede / Twente / Diagnostiek, Enschede / Twente / Speltherapie, Enschede / Twente / Beeldende therapie, Enschede / Twente / Cognitieve gedragstherapie, Enschede / Twente / EMDR, Enschede / Twente / Psychomotorische therapie, Enschede / Twente / Systeemtherapie, Twente / ambulant thuis / IAG / intensieve gezinsbehandeling, Hengelo / Twente / Naschoolse dagbehandeling, Twente / Observatie en diagnostiek met opname, Twente / ambulant / FACT-jeugd, Twente / Specialistische LVB-behandeling en training, Twente / Ouder-kindbehandeling, Twente / Trainingshuis / kamertraining, Twente / Specialistisch gezinshuis\n• Stichting Pactum — niet opnieuw bevestigd: Twente / Jeugd\n• Stichting Timon — niet opnieuw bevestigd: Twente / regionaal te controleren / Jeugd\n• Stichting Woonbegeleiding Jong Volwassenen — niet opnieuw bevestigd: Twente / Jeugd\n• Praktijk Asgard — niet opnieuw bevestigd: Hellendoorn / Twenterand / Intake en behandeling\n• Behandelcentrum Twente — niet opnieuw bevestigd: Hengelo / Twente / Diagnostiek en behandeling jeugd 16–18\n• Richelle Horstman Orthopedagogiek — niet opnieuw bevestigd: Enschede / Diagnostiek en behandeling\n• Praktijk Ontdek — niet opnieuw bevestigd: Hengelo / Orthopedagogische behandeling / begeleiding\n• FamilySupporters Twente — niet opnieuw bevestigd: Twente / Jeugdhulp\n• De Twentse Zorgcentra — niet opnieuw bevestigd: Twente / Vaktherapie\n• Mentaal Losser — niet opnieuw bevestigd: Losser / Overdinkel / Jeugdbehandeling, Losser / Overdinkel / Diagnostiek\n• Juventas — niet opnieuw bevestigd: Albergen / Twente / Onderzoek en behandeling\n• Doe Therapie — niet opnieuw bevestigd: Enschede / Weerselo / PMT / sensorische informatieverwerking\n• Ineke KleinJan Praktijk voor Beeldende Therapie — niet opnieuw bevestigd: Rijssen / Twente / Beeldende therapie\n• Eenstapjeverder — niet opnieuw bevestigd: Vriezenveen / Twente / Speltherapie\n• Praktijk Mio-Mondo — niet opnieuw bevestigd: Rietmolen / Twente ambulant / Therapie en begeleiding\n• Limpers Pedagogisch Advies — niet opnieuw bevestigd: Rijssen / Markelo / Individuele therapie / systeemgerichte behandeling\n• Beweegkracht PMT — niet opnieuw bevestigd: Enschede / Psychomotorische therapie / groepstherapie\n• Muzizo — niet opnieuw bevestigd: Oldenzaal / Twente / Muziektherapie\n• Oude Egberink PMT — niet opnieuw bevestigd: Enschede / Psychomotorische therapie\n• Praktijk Muziek&Meer — niet opnieuw bevestigd: Almelo / Muziektherapie\n• Kinderspel Twente — niet opnieuw bevestigd: Hengelo / Speltherapie\n• Spel- en Tekentherapie Geri Arentsen — niet opnieuw bevestigd: Twente / Speltherapie / tekentherapie\n• Speltherapie de Speelvijver — niet opnieuw bevestigd: Ommen / inzet via Twentse contractering / Speltherapie\n• PMKT Carry Lubbers — niet opnieuw bevestigd: Tubbergen / Twente / Psychomotorische kindertherapie\n• De Korenschoof Samen Groeien — niet opnieuw bevestigd: Almelo / Speltherapie, Enschede / Speltherapie, Oldenzaal / Speltherapie, Oldenzaal / Psychomotorische therapie (PMT), Twente / Diagnostiek, Twente / Behandeling, Twente / Traumabehandeling, Twente / Algemene aanmelding / behandelwachttijd\n• InZicht Twente — niet opnieuw bevestigd: Oldenzaal / heel Twente / Gezinsbehandeling, Oldenzaal / heel Twente / Diagnostiek en individuele therapie\n• Instituut Nijenkamp — niet opnieuw bevestigd: Almelo / Twente / GGZ behandeling, Almelo / Twente / GGZ diagnostiek, Almelo / Twente / Ernstige dyslexiezorg, Almelo / Twente / Orthopedagogische ondersteunende begeleiding\n✗ https://praktijkdenktank.nl/over-ons/formulieren/: curl: (22) The requested URL returned error: 404\ncurl: (22) The requested URL returned error: 404\ncurl: (22) The requested URL returned error: 404\n⚠ https://richellehorstman.nl/: tijdelijk niet automatisch bereikbaar; link kan in de browser wel geldig zijn. curl: (60) SSL certificate OpenSSL verify result: certificate has expired (10)\nMore details here: https://curl.se/docs/sslcerts.html\n\ncurl failed to verify the legitimacy of the server and therefore could not\nestablish a secure connection to it. To learn more about this situation and\nhow to fix it, please visit the webpage mentioned above.\ncurl: (60) SSL certificate OpenSSL verify result: certificate has expired (10)\nMore details here: https://curl.se/docs/sslcerts.html\n\ncurl failed to verify th\n✗ https://www.speltherapiedespeelvijver.nl/: curl: (22) The requested URL returned error: 404\ncurl: (22) The requested URL returned error: 404\ncurl: (22) The requested URL returned error: 404"
+  "summary": "74 bronpagina’s benaderd. 55 regels zijn uitgelezen; overige opgehaalde pagina’s zijn gecontroleerd zonder onzekere waarden te overschrijven.",
+  "report": "✓ Juno Onderzoek: 1 regel(s) bijgewerkt\n✓ Juno Behandeling: 1 regel(s) bijgewerkt\n✓ DOPPA Enschede Jeugd Individuele behandeling (o.a. EMDR/schema): 1 regel(s) bijgewerkt\n✓ DOPPA Enschede Jeugd Diagnostiek: 1 regel(s) bijgewerkt\n✓ DOPPA Enschede Volwassenen Behandeling en diagnostiek volwassenen: 1 regel(s) bijgewerkt\n✓ DOPPA Oldenzaal Jeugd Individuele behandeling (o.a. EMDR/schema): 1 regel(s) bijgewerkt\n✓ DOPPA Oldenzaal Jeugd Diagnostiek: 1 regel(s) bijgewerkt\n✓ DOPPA Oldenzaal Volwassenen Behandeling en diagnostiek volwassenen: 1 regel(s) bijgewerkt\n✓ DOPPA Almelo Jeugd Individuele behandeling (o.a. EMDR/schema): 1 regel(s) bijgewerkt\n✓ DOPPA Almelo Jeugd Diagnostiek: 1 regel(s) bijgewerkt\n✓ DOPPA Almelo Volwassenen Behandeling en diagnostiek volwassenen: 1 regel(s) bijgewerkt\n✓ Youz poli Twente Jeugd: 1 regel(s) bijgewerkt\n✓ Youz IMH Jeugd: 1 regel(s) bijgewerkt\n✓ Youz i-psy Jeugd en Gezin Jeugd: 1 regel(s) bijgewerkt\n✓ Youz poli Twente Volwassenen: 1 regel(s) bijgewerkt\n✓ Accare Hengelo: 1 regel(s) bijgewerkt\n✓ ZMTwente: 2 regel(s) bijgewerkt\n✓ Mediant Depressieve-stemmingsstoornissen: 1 regel(s) bijgewerkt\n✓ Mediant Eetstoornissen / BalanZ: 1 regel(s) bijgewerkt\n✓ Mediant Persoonlijkheidsstoornissen: 1 regel(s) bijgewerkt\n✓ Jarabee Individuele behandeling: 1 regel(s) bijgewerkt\n✓ Jarabee IAG: 1 regel(s) bijgewerkt\n✓ Tactus Enschede: 2 regel(s) bijgewerkt\n✓ at.zorg volwassenen: 1 regel(s) bijgewerkt\n✓ HK Zorg diagnostiek/behandeling: 1 regel(s) bijgewerkt\n✓ HK Zorg medicatie: 1 regel(s) bijgewerkt\n✓ Praktijk De Poel regulier: 1 regel(s) bijgewerkt\n✓ Praktijk De Poel thuiszitters: 1 regel(s) bijgewerkt\n✓ InZicht spoed: 1 regel(s) bijgewerkt\n✓ Curess regulier: 1 regel(s) bijgewerkt\n✓ Curess spoed: 1 regel(s) bijgewerkt\n✓ Denktank Haaksbergen jeugd: 1 regel(s) bijgewerkt\n✓ IJsselgroep Twente Jeugd-GGZ: 1 regel(s) bijgewerkt\n✓ IJsselgroep Twente Dyslexiediagnostiek: 1 regel(s) bijgewerkt\n✓ IJsselgroep Twente Dyslexiebehandeling: 1 regel(s) bijgewerkt\n✓ Forza Diagnostiek: 1 regel(s) bijgewerkt\n✓ Forza Individuele behandeling: 1 regel(s) bijgewerkt\n✓ Forza Gezinsbehandeling: 1 regel(s) bijgewerkt\n✓ Forza Individuele begeleiding: 1 regel(s) bijgewerkt\n✓ Reggedok Individuele begeleiding: 1 regel(s) bijgewerkt\n✓ Reggedok Muziektherapie: 1 regel(s) bijgewerkt\n✓ Reggedok Psychomotorische therapie Rijssen-Holten: 1 regel(s) bijgewerkt\n✓ Reggedok Psychomotorische therapie Hof van Twente: 1 regel(s) bijgewerkt\n✓ Reggedok Systeemtherapie: 1 regel(s) bijgewerkt\n• Ambiq: therapie- en productaanbod gecontroleerd; geen onbetrouwbare productspecifieke getallen overgenomen.\n✓ Ambiq spoed: 1 regel(s) bijgewerkt\n• Beschikbaarheidswijzer Twente: categorieën en zorgvormen gecontroleerd. Alleen eenduidig aan een aanbieder/product gekoppelde waarden worden overgenomen.\n✓ Samensterk-PMT: 1 regel(s) bijgewerkt\n✓ MUZIKO: 1 regel(s) bijgewerkt\n✓ PMT De Rots: 1 regel(s) bijgewerkt\n✓ Het Speelbos: 1 regel(s) bijgewerkt\n✓ Psychotherapiepraktijk Olthof: 1 regel(s) bijgewerkt\n✓ Pluryn Twente: 1 regel(s) bijgewerkt\n✓ Nijenkamp GGZ behandeling: 1 regel(s) bijgewerkt\n✓ Nijenkamp GGZ diagnostiek: 1 regel(s) bijgewerkt\n• Pluryn: gecontroleerd; geen uniforme openbare termijn\n• Boncura — niet opnieuw bevestigd: Enschede / Jeugd, Enschede / Volwassenen\n• Helios / KIDSclinic — niet opnieuw bevestigd: Enschede / Jeugd\n• Karakter — niet opnieuw bevestigd: Enschede / Jeugd\n• Dimencegroep — niet opnieuw bevestigd: Twente / 24-uurs crisisbereikbaarheid Jeugd-GGZ\n• Mediant — niet opnieuw bevestigd: Enschede / Twente / Crisis / spoedaanmelding, Enschede/Twente / Volwassenen, Enschede/Twente / Volwassenen, Enschede/Twente / Volwassenen, Enschede/Twente / Volwassenen, Enschede/Twente / Volwassenen, Enschede/Twente / Volwassenen, Enschede/Twente / Volwassenen\n• Mediant Centrum voor Jeugd — niet opnieuw bevestigd: Enschede / Jeugd\n• Jarabee — niet opnieuw bevestigd: Twente / Behandelgroep, Twente / Driemilieusvoorziening, Twente / Pleeggezin, Twente / Gezinshuis, Twente / Onderzoek en diagnostiek, Twente / Ambulante crisiszorg, Twente / Crisisverblijf, Twente / Crisispleegzorg\n• Aveleijn — niet opnieuw bevestigd: Enschede / Twente / Jeugd\n• Instituut van der Stam — niet opnieuw bevestigd: Enschede / Jeugd, Enschede / Volwassenen\n• Psychologiepraktijk Esther Boonk — niet opnieuw bevestigd: Enschede / Jeugd, Enschede / Volwassenen\n• at.zorg — niet opnieuw bevestigd: Enschede / Jeugd\n• De Synergie — niet opnieuw bevestigd: Losser / Behandeling jeugd, Vriezenveen / Behandeling jeugd, Losser / Diagnostiek, Vriezenveen / Diagnostiek, Losser / Behandeling volwassenen, Vriezenveen / Behandeling volwassenen, Twente / ambulant thuis / Ambulante begeleiding Jeugdwet\n• HSK Enschede — niet opnieuw bevestigd: Enschede / Volwassenen\n• Pienter&Co — niet opnieuw bevestigd: Twente / Jeugd\n• Jeugdx — niet opnieuw bevestigd: Twente / Jeugd\n• Senzor — niet opnieuw bevestigd: Twente / Jeugd\n• Psychomotorische Therapie Praktijk Enschede — niet opnieuw bevestigd: Enschede / Jeugd\n• Praktijk voor Orthopedagogiek 't Zeggelt — niet opnieuw bevestigd: Enschede / Diagnostiek, behandeling en begeleiding\n• Cuidate Jeugd — niet opnieuw bevestigd: Twente / Jeugd\n• MentalScope — niet opnieuw bevestigd: Twente / Jeugd\n• Reggedok — niet opnieuw bevestigd: Twente / Sensorische integratietherapie, Twente / Beeldende therapie, Twente / Psychologische behandeling, Twente / Diagnostiek\n• TUORO Zorg B.V. — niet opnieuw bevestigd: Alle 14 Twentse gemeenten / Jeugd\n• Helderzorg B.V. — niet opnieuw bevestigd: Enschede / Twente / Jeugd\n• Het Huis van de Straat B.V. — niet opnieuw bevestigd: Denekamp / Jeugd\n• Ambiq — niet opnieuw bevestigd: Enschede / Twente / Diagnostiek, Enschede / Twente / Speltherapie, Enschede / Twente / Beeldende therapie, Enschede / Twente / Cognitieve gedragstherapie, Enschede / Twente / EMDR, Enschede / Twente / Psychomotorische therapie, Enschede / Twente / Systeemtherapie, Twente / ambulant thuis / IAG / intensieve gezinsbehandeling, Hengelo / Twente / Naschoolse dagbehandeling, Twente / Observatie en diagnostiek met opname, Twente / ambulant / FACT-jeugd, Twente / Specialistische LVB-behandeling en training, Twente / Ouder-kindbehandeling, Twente / Trainingshuis / kamertraining, Twente / Specialistisch gezinshuis\n• Stichting Pactum — niet opnieuw bevestigd: Twente / Jeugd\n• Stichting Timon — niet opnieuw bevestigd: Twente / regionaal te controleren / Jeugd\n• Stichting Woonbegeleiding Jong Volwassenen — niet opnieuw bevestigd: Twente / Jeugd\n• Praktijk Asgard — niet opnieuw bevestigd: Hellendoorn / Twenterand / Intake en behandeling\n• Behandelcentrum Twente — niet opnieuw bevestigd: Hengelo / Twente / Diagnostiek en behandeling jeugd 16–18\n• Richelle Horstman Orthopedagogiek — niet opnieuw bevestigd: Enschede / Diagnostiek en behandeling\n• Praktijk Ontdek — niet opnieuw bevestigd: Hengelo / Orthopedagogische behandeling / begeleiding\n• FamilySupporters Twente — niet opnieuw bevestigd: Twente / Jeugdhulp\n• De Twentse Zorgcentra — niet opnieuw bevestigd: Twente / Vaktherapie\n• Mentaal Losser — niet opnieuw bevestigd: Losser / Overdinkel / Jeugdbehandeling, Losser / Overdinkel / Diagnostiek\n• Juventas — niet opnieuw bevestigd: Albergen / Twente / Onderzoek en behandeling\n• Doe Therapie — niet opnieuw bevestigd: Enschede / Weerselo / PMT / sensorische informatieverwerking\n• Ineke KleinJan Praktijk voor Beeldende Therapie — niet opnieuw bevestigd: Rijssen / Twente / Beeldende therapie\n• Eenstapjeverder — niet opnieuw bevestigd: Vriezenveen / Twente / Speltherapie\n• Praktijk Mio-Mondo — niet opnieuw bevestigd: Rietmolen / Twente ambulant / Therapie en begeleiding\n• Limpers Pedagogisch Advies — niet opnieuw bevestigd: Rijssen / Markelo / Individuele therapie / systeemgerichte behandeling\n• Beweegkracht PMT — niet opnieuw bevestigd: Enschede / Psychomotorische therapie / groepstherapie\n• Muzizo — niet opnieuw bevestigd: Oldenzaal / Twente / Muziektherapie\n• Oude Egberink PMT — niet opnieuw bevestigd: Enschede / Psychomotorische therapie\n• Praktijk Muziek&Meer — niet opnieuw bevestigd: Almelo / Muziektherapie\n• Kinderspel Twente — niet opnieuw bevestigd: Hengelo / Speltherapie\n• Spel- en Tekentherapie Geri Arentsen — niet opnieuw bevestigd: Twente / Speltherapie / tekentherapie\n• Speltherapie de Speelvijver — niet opnieuw bevestigd: Ommen / inzet via Twentse contractering / Speltherapie\n• PMKT Carry Lubbers — niet opnieuw bevestigd: Tubbergen / Twente / Psychomotorische kindertherapie\n• De Korenschoof Samen Groeien — niet opnieuw bevestigd: Almelo / Speltherapie, Enschede / Speltherapie, Oldenzaal / Speltherapie, Oldenzaal / Psychomotorische therapie (PMT), Twente / Diagnostiek, Twente / Behandeling, Twente / Traumabehandeling, Twente / Algemene aanmelding / behandelwachttijd\n• InZicht Twente — niet opnieuw bevestigd: Oldenzaal / heel Twente / Gezinsbehandeling, Oldenzaal / heel Twente / Diagnostiek en individuele therapie\n• Instituut Nijenkamp — niet opnieuw bevestigd: Almelo / Twente / Ernstige dyslexiezorg, Almelo / Twente / Orthopedagogische ondersteunende begeleiding\n⚠ https://richellehorstman.nl/: tijdelijk niet automatisch bereikbaar; link kan in de browser wel geldig zijn. curl: (60) SSL certificate OpenSSL verify result: certificate has expired (10)\nMore details here: https://curl.se/docs/sslcerts.html\n\ncurl failed to verify the legitimacy of the server and therefore could not\nestablish a secure connection to it. To learn more about this situation and\nhow to fix it, please visit the webpage mentioned above.\ncurl: (60) SSL certificate OpenSSL verify result: certificate has expired (10)\nMore details here: https://curl.se/docs/sslcerts.html\n\ncurl failed to verify th\n✗ https://www.speltherapiedespeelvijver.nl/: curl: (22) The requested URL returned error: 404\ncurl: (22) The requested URL returned error: 404\ncurl: (22) The requested URL returned error: 404"
 }
