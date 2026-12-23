@@ -241,12 +241,16 @@ if(process.argv.includes('--test')){
   assert.doesNotMatch(getElement('rows').innerHTML,/Invalid Date/);
   // Behandeling staat voor begeleiding, ook als begeleiding sneller kan starten.
   assert.equal(run("[{a:['Begeleiding'],b:0,bw:true},{a:['Behandeling'],b:9,bw:true}].sort((a,b)=>sortRank(a)[0]-sortRank(b)[0])[0].a[0]"),'Behandeling');
+  // Een wachttijd voor behandeling telt niet mee onder diagnostiek.
+  assert.equal(run("matchesOfferSelection({a:['Behandeling','Diagnostiek'],e:[],bw:true},'Diagnostiek')"),false);
   // Eén regel per aanbieder en soort; uitklappen toont de rest.
   const lines=()=>getElement('rows').innerHTML.split('<tr>').length-1;
   run("regional=[1,2,3].map(b=>({...fixture[0],p:'Zoekpraktijk',b,bText:b+' wk'}));els.search.value='zoekpraktijk';render()");
   assert.equal(lines(),1);assert.match(getElement('rows').innerHTML,/Nog 2 wachttijden[^]*>1 wk</);
   run("expanded.add('zoekpraktijk0');render()");assert.equal(lines(),3);
   run("expanded.clear();regional=[];els.search.value=''");
+  // Na de keuze voor begeleiding gaat een gemengde regel niet voor.
+  assert.equal(run("els.offerType.value='Begeleiding';const mixedRank=sortRank({a:['Behandeling','Begeleiding'],b:9})[0]-sortRank({a:['Begeleiding'],b:0})[0];els.offerType.value='__regular__';mixedRank"),0);
   // Onderaannemers zijn standaard verborgen, maar op naam wel te vinden.
   const shown=(search,subs)=>{context.search=search;context.subs=subs;run("regional=fixture.map(r=>({...r,p:'Kleinpraktijk',sub:true}));els.search.value=search;$('#subs').checked=subs;render();regional=[];$('#subs').checked=false;els.search.value=''");return getElement('rows').innerHTML.includes('Kleinpraktijk')};
   assert.deepEqual([shown('',false),shown('',true),shown('kleinprak',false)],[false,true,true]);
