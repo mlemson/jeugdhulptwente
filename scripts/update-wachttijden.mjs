@@ -191,6 +191,10 @@ if(process.argv.includes('--test')){
   assert.equal(run("pageDate('Wachttijden')"),null);
   run("els.search.value='Juno Enschede';render()");
   assert.match(getElement('rows').innerHTML,/Praktijk Juno/);
+  assert.equal(run("pageDate('Bijgewerkt op 18 december 2026.')"),'2026-12-18');
+  assert.equal(parse('parseDenktank','praktijkdenktank.nl','Kind & Jeugd Locatie Tot het eerste gesprek Haaksbergen 4 weken 0 weken Volwassenzorg Haaksbergen 8 weken 10 weken'),1);
+  assert.equal(parse('parseNijenkamp','nijenkamp.nl','Aanmeldingswachttijd diagnostiek: 12-13 weken'),1);
+  assert.equal(parse('parsePlurynTwente','pluryn.nl','Behandelcentrum Twente Andere vestiging Wachttijd tot intake: 6 maanden'),0);
   console.log('Regionale wachttijden, brondata en filters OK');
   process.exit(0);
 }
