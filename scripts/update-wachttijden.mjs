@@ -232,6 +232,13 @@ if(process.argv.includes('--test')){
   assert.equal(run("servesLocation(fixture[0],'Almelo')"),false);
   run('regional=[]');
   assert.equal(run("visibleRows().filter(r=>r.p==='Karakter').length"),1);
+  // Behandeling en begeleiding blijven gescheiden, ook bij gelijke wachttijd.
+  context.fixture=['Behandeling','Begeleiding'].map(kind=>({p:'X',l:'Enschede',d:'Jeugd',a:[kind],w:kind+' Individueel',e:['Gezinsbehandeling'],s:'',c:'',b:4,bText:'4 wk',bw:true,live:true}));
+  assert.equal(run('mergeEquivalentResults(fixture).map(r=>r.kinds.join()).join("|")'),'Behandeling|Begeleiding');
+  run("regional=fixture;els.search.value='x behandeling';render();regional=[]");
+  assert.match(getElement('rows').innerHTML,/Behandeling Individueel/);
+  assert.doesNotMatch(getElement('rows').innerHTML,/Begeleiding Individueel/);
+  assert.doesNotMatch(getElement('rows').innerHTML,/Invalid Date/);
   testRegional();
   console.log('Regionale wachttijden, brondata, status, sortering en filters OK');
   process.exit(0);
