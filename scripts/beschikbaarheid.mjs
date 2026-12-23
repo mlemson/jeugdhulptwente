@@ -128,6 +128,7 @@ export function toRows(locations,now=Date.now()){
     home:/^Begeleiding Individueel/.test(name)||named(114).includes('Bij cliënt thuis'),
     c:'Jeugdhulp Twente',...wait,remark,
     s:[remark,relation].filter(Boolean).join('<br>'),
+    ...(relation&&{sub:true}),
     u:`${REGION}/${provider.slug}/${loc.slug}`,date,bw:true,live:true,checked:true,refreshState:'updated',checkedAt:new Date(now).toISOString()
    };
    if(a[0]==='Crisis')row.cr=true;

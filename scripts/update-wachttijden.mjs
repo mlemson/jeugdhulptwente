@@ -223,7 +223,7 @@ if(process.argv.includes('--test')){
   assert.match(status({live:true,checkedAt:'2026-01-01T00:00:00Z'}),/Niet gecontroleerd/);
   // Sortering: een onbekende start telt niet als nul weken.
   context.fixture=[{i:1,b:null,k:'concrete'},{i:null,b:null,k:'unknown'},{i:2,b:3},{i:4,b:4,bw:true},{i:null,b:null,k:'route'}];
-  assert.equal(JSON.stringify(run('fixture.map(sortRank)')),'[[1,1],[3,0],[0,5],[0,4],[2,0]]');
+  assert.equal(JSON.stringify(run('fixture.map(sortRank)')),'[[2,1,1],[2,3,0],[2,0,5],[2,0,4],[2,2,0]]');
   // Een verouderde eigen opgave wijkt voor een recente regionale opgave; volwassenen en hulp aan huis blijven vindbaar.
   context.fixture=[{p:'Karakter',l:'Hengelo',home:true,g:['Borne'],date:now.slice(0,10)}];
   run("regional=fixture;rowsFor('Karakter')[0].live=false;rowsFor('Karakter')[0].date='2026-08-05'");
@@ -239,6 +239,17 @@ if(process.argv.includes('--test')){
   assert.match(getElement('rows').innerHTML,/Behandeling Individueel/);
   assert.doesNotMatch(getElement('rows').innerHTML,/Begeleiding Individueel/);
   assert.doesNotMatch(getElement('rows').innerHTML,/Invalid Date/);
+  // Behandeling staat voor begeleiding, ook als begeleiding sneller kan starten.
+  assert.equal(run("[{a:['Begeleiding'],b:0,bw:true},{a:['Behandeling'],b:9,bw:true}].sort((a,b)=>sortRank(a)[0]-sortRank(b)[0])[0].a[0]"),'Behandeling');
+  // Eén regel per aanbieder en soort; uitklappen toont de rest.
+  const lines=()=>getElement('rows').innerHTML.split('<tr>').length-1;
+  run("regional=[1,2,3].map(b=>({...fixture[0],p:'Zoekpraktijk',b,bText:b+' wk'}));els.search.value='zoekpraktijk';render()");
+  assert.equal(lines(),1);assert.match(getElement('rows').innerHTML,/Nog 2 wachttijden[^]*>1 wk</);
+  run("expanded.add('zoekpraktijk0');render()");assert.equal(lines(),3);
+  run("expanded.clear();regional=[];els.search.value=''");
+  // Onderaannemers zijn standaard verborgen, maar op naam wel te vinden.
+  const shown=(search,subs)=>{context.search=search;context.subs=subs;run("regional=fixture.map(r=>({...r,p:'Kleinpraktijk',sub:true}));els.search.value=search;$('#subs').checked=subs;render();regional=[];$('#subs').checked=false;els.search.value=''");return getElement('rows').innerHTML.includes('Kleinpraktijk')};
+  assert.deepEqual([shown('',false),shown('',true),shown('kleinprak',false)],[false,true,true]);
   testRegional();
   console.log('Regionale wachttijden, brondata, status, sortering en filters OK');
   process.exit(0);

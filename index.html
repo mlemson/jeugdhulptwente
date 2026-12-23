@@ -15,11 +15,13 @@ header h1{margin:0 0 4px;font-size:1.45rem}header p{margin:0;opacity:.88}
 .field label{display:block;font-size:.77rem;font-weight:800;margin-bottom:5px}.field input,.field select{width:100%;border:1px solid #c5d1d7;border-radius:10px;padding:10px;background:#fff}
 .btn{border:0;border-radius:10px;padding:10px 13px;font-weight:800;cursor:pointer}.btn.primary{background:var(--brand);color:#fff}.btn.secondary{background:#fff;border:1px solid #bdcbd2}.btn.subtle{background:#f7f9fa;border:1px solid #d5dee2;color:#465963;font-weight:700}.btn:disabled{opacity:.55;cursor:not-allowed}
 .controls .wide{grid-column:span 2}
-.bar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:14px 2px 10px}
+.subs{margin-left:auto;cursor:pointer;font-size:.9rem}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:14px 2px 10px;flex-wrap:wrap}
 .status{display:flex;gap:8px;align-items:center;font-size:.85rem;color:var(--muted)}.dot{width:9px;height:9px;border-radius:50%;background:#87969e}.dot.ok{background:#38a169}.dot.busy{background:#d69b20}.dot.err{background:#c44b4b}
 .notice{padding:12px 14px;border-radius:11px;margin:13px 0;font-size:.84rem;line-height:1.48}.notice.warn{background:var(--warnbg);color:#744707}.notice.info{background:var(--soft);color:#245d5a}
 table{border-collapse:collapse;width:100%;table-layout:fixed}th,td{padding:11px 10px;border-bottom:1px solid #e5ebee;text-align:left;vertical-align:top;overflow-wrap:break-word}th{position:sticky;top:0;background:#f8fafb;z-index:1;font-size:.8rem;color:#52636e}th:first-child{border-top-left-radius:15px}th:last-child{border-top-right-radius:15px}td{font-size:.9rem;line-height:1.4}
 th:nth-child(1){width:21%}th:nth-child(2){width:118px}th:nth-child(3){width:15%}th:nth-child(5){width:9%}th:nth-child(6){width:12%}th:nth-child(7){width:115px}th:nth-child(8){width:50px}
+.more{display:block;margin-top:4px;padding:0;border:0;background:none;color:var(--muted);font-size:.8rem;text-decoration:underline;cursor:pointer}
 .kind{display:block;width:max-content;padding:2px 8px;margin-bottom:3px;border-radius:6px;font-size:.8rem;font-weight:700;background:#e9eef1;color:#3c4d57}.kind.behandeling{background:#dbe8fb;color:#17468a}.kind.begeleiding{background:#f4e1f6;color:#77297f}
 .provider{font-weight:800;text-decoration:none}.provider:hover{text-decoration:underline}.adult{margin-left:6px;font-size:.78rem;color:var(--muted);white-space:nowrap}
 .wait{font-weight:800}.wait.short{color:var(--good)}.wait.long{color:var(--bad)}.warn-text{display:block;font-weight:700;color:#854600}
@@ -129,7 +131,7 @@ footer{font-size:.77rem;color:var(--muted);line-height:1.5;padding:16px 2px 8px}
 </section>
 
 <div id="launchNotice" class="notice warn" hidden><b>Online verversen is niet actief wanneer je de HTML rechtstreeks opent.</b> Start de pagina via <code>START_WACHTLIJSTEN_TWENTE_v20.bat</code>.</div>
-<div class="bar"><span><b id="count">0</b> resultaten van <b id="providers">0</b> aanbieders</span><button id="reset" class="btn secondary">Filters wissen</button></div>
+<div class="bar"><span><b id="providers">0</b> aanbieders</span><label class="subs"><input id="subs" type="checkbox"> Ook onderaannemers en coöperatieleden (<span id="subsCount">0</span>)</label><button id="reset" class="btn secondary">Filters wissen</button></div>
 
 <section class="panel"><table><thead><tr><th>Aanbieder</th><th>Soort</th><th>Plaats</th><th>Aanbod</th><th>Intake</th><th>Start</th><th>Bijgewerkt</th><th></th></tr></thead>
 <tbody id="rows"></tbody></table><div id="empty" class="empty" hidden>Geen resultaten voor deze filters.</div></section>
@@ -162,7 +164,7 @@ function rawRowId(x){return [x.p,x.w||"",x.l,Array.isArray(x.d)?x.d.join("+"):x.
 let regional=[];
 let data=rowsData.filter(x=>!isWmoOnlyRow(x)).map(x=>{const clean={...x};if(Array.isArray(clean.d))clean.d=clean.d.filter(v=>v!=="Wmo");return {...clean,rid:rawRowId(clean),live:false,checked:false,refreshState:"embedded"}});
 const $=s=>document.querySelector(s);
-const els={search:$("#search"),target:$("#target"),careLevel:$("#careLevel"),offerType:$("#offerType"),location:$("#location"),age:$("#age"),expertise:$("#expertise"),rows:$("#rows"),empty:$("#empty"),count:$("#count"),providers:$("#providers"),dot:$("#dot"),status:$("#statusText"),refresh:$("#refresh"),launchNotice:$("#launchNotice"),reportBtn:$("#reportBtn"),refreshReport:$("#refreshReport"),refreshSummary:$("#refreshSummary")};
+const els={search:$("#search"),target:$("#target"),careLevel:$("#careLevel"),offerType:$("#offerType"),location:$("#location"),age:$("#age"),expertise:$("#expertise"),rows:$("#rows"),empty:$("#empty"),providers:$("#providers"),dot:$("#dot"),status:$("#statusText"),refresh:$("#refresh"),launchNotice:$("#launchNotice"),reportBtn:$("#reportBtn"),refreshReport:$("#refreshReport"),refreshSummary:$("#refreshSummary")};
 const uniq=a=>[...new Set(a.filter(Boolean))].sort((a,b)=>a.localeCompare(b,"nl"));
 const expertiseAliases={
 autisme:["autisme","ass","autismespectrum","autistisch","auti"],
@@ -555,10 +557,12 @@ function visibleRows(){
 }
 // Regionale opgaven tellen vanaf aanmelding; bij aanbiederssites volgt de behandelwachttijd op de intake.
 function sortRank(x){
- if(Number.isFinite(x.b))return [0,x.bw?x.b:x.b+(Number.isFinite(x.i)?x.i:0)];
- if(Number.isFinite(x.i)&&!/stop/i.test(x.bText||''))return [1,x.i];
- return [x.k==='unknown'?3:2,0];
+ const kinds=kindsOf(x),kind=kinds.includes("Behandeling")?0:kinds.includes("Diagnostiek")?1:2;
+ if(Number.isFinite(x.b))return [kind,isOld(x)?1.5:0,x.bw?x.b:x.b+(Number.isFinite(x.i)?x.i:0)];
+ if(Number.isFinite(x.i)&&!/stop/i.test(x.bText||''))return [kind,1,x.i];
+ return [kind,x.k==='unknown'?3:2,0];
 }
+const expanded=new Set();
 function render(){
  const q=els.search.value.trim().toLowerCase();
  const offerFilter=activeOfferFilter();
@@ -575,19 +579,30 @@ function render(){
      &&matchesExpertise(x,els.expertise.value);
  });
 
- const list=mergeEquivalentResults(filtered,offerFilter);
+ // Onderaannemers en coöperatieleden staan standaard uit, behalve wie in de eigen lijst staat of op naam wordt gezocht.
+ const own=new Set(data.map(x=>normalizeProviderKey(x.p)));
+ const isExtra=x=>x.sub&&!own.has(normalizeProviderKey(x.p))&&!(q&&x.p.toLowerCase().includes(q));
+ $("#subsCount").textContent=new Set(filtered.filter(isExtra).map(x=>normalizeProviderKey(x.p))).size;
+ const list=mergeEquivalentResults($("#subs").checked?filtered:filtered.filter(x=>!isExtra(x)),offerFilter);
  list.sort((a,b)=>{
-   const [ta,va]=sortRank(a),[tb,vb]=sortRank(b);
-   return ta-tb||va-vb||a.p.localeCompare(b.p,"nl");
+   const ra=sortRank(a),rb=sortRank(b);
+   return ra[0]-rb[0]||ra[1]-rb[1]||ra[2]-rb[2]||a.p.localeCompare(b.p,"nl");
  });
 
  const speed=weeks=>weeks>20?'long':Number.isFinite(weeks)&&weeks<=8?'short':'';
  const day=value=>new Date(value).toLocaleDateString('nl-NL',{day:'numeric',month:'short',year:'numeric'});
- els.rows.innerHTML=list.map(x=>{
+ // Eén regel per aanbieder en soort, met de kortste actuele wachttijd; de overige regels klappen eronder uit.
+ const groups=new Map();
+ for(const x of list){
+  const key=normalizeProviderKey(x.p).replace(/[^\p{L}\p{N}]+/gu,'-')+sortRank(x)[0];
+  groups.has(key)?groups.get(key).push(x):groups.set(key,[x]);
+ }
+ const lines=[...groups].flatMap(([key,group])=>(expanded.has(key)?group:group.slice(0,1)).map((x,n)=>[x,n?0:group.length-1,key]));
+ els.rows.innerHTML=lines.map(([x,more,key])=>{
   const towns=x.l.split(' / '),adults=targetsOf(x).includes('Volwassenen');
   const info=[['Toelichting',x.s],['Plaatsen',towns.length>3&&towns.join(', ')],['Expertise',groupedExpertise(x).join(', ')],['Contract',x.c],['Bron',sourceHtml(x)]];
   return `<tr>
-   <td><a class="provider" href="${(x.sources||sourceUrls(x))[0]}" target="_blank" rel="noopener noreferrer">${x.p}</a>${adults?`<span class="adult">${targetsOf(x).includes('Jeugd')?'jeugd en 18+':'18+'}</span>`:''}</td>
+   <td><a class="provider" href="${(x.sources||sourceUrls(x))[0]}" target="_blank" rel="noopener noreferrer">${x.p}</a>${adults?`<span class="adult">${targetsOf(x).includes('Jeugd')?'jeugd en 18+':'18+'}</span>`:''}${more?`<button class="more" type="button" data-key="${key}" aria-expanded="${expanded.has(key)}">${expanded.has(key)?'Minder tonen':'Nog '+more+(more>1?' wachttijden':' wachttijd')}</button>`:''}</td>
    <td>${kindsOf(x).filter(kind=>kind!=='Niet vastgesteld').map(kind=>`<span class="kind ${kind.toLowerCase()}">${kind}</span>`).join('')||'-'}</td>
    <td>${towns.length>3?towns.slice(0,2).join(', ')+' +'+(towns.length-2):towns.join(', ')}</td>
    <td>${combinedOfferWaitHtml(x,offerFilter)}</td>
@@ -599,7 +614,6 @@ function render(){
  }).join("");
 
  els.empty.hidden=!!list.length;
- els.count.textContent=list.length;
  els.providers.textContent=new Set(list.map(x=>normalizeProviderKey(x.p))).size;
 }
 
@@ -1030,8 +1044,15 @@ async function refreshSources(){
   els.dot.className='dot err';els.status.textContent='Online verversen mislukt: '+e.message;els.refreshSummary.textContent='Verversing mislukt.';els.refreshReport.textContent=e.stack||e.message;
  }finally{els.refresh.disabled=false}
 }
-[els.search,els.target,els.careLevel,els.offerType,els.location,els.age,els.expertise].forEach(e=>e.addEventListener("input",render));
-$("#reset").addEventListener("click",()=>{els.search.value="";els.target.value="Jeugd";els.careLevel.value="";els.offerType.value="__regular__";els.location.value="";els.age.value="";els.expertise.value="";render()});
+[els.search,els.target,els.careLevel,els.offerType,els.location,els.age,els.expertise,$("#subs")].forEach(e=>e.addEventListener("input",render));
+els.rows.addEventListener("click",event=>{
+ const key=event.target.closest(".more")?.dataset.key;
+ if(!key)return;
+ if(!expanded.delete(key))expanded.add(key);
+ render();
+ [...els.rows.querySelectorAll(".more")].find(button=>button.dataset.key===key)?.focus();
+});
+$("#reset").addEventListener("click",()=>{els.search.value="";els.target.value="Jeugd";$("#subs").checked=false;els.careLevel.value="";els.offerType.value="__regular__";els.location.value="";els.age.value="";els.expertise.value="";render()});
 async function handleRefresh(){return isLocalServer()?refreshSources():reloadPublishedData()}
 els.refresh.addEventListener("click",handleRefresh);
 
