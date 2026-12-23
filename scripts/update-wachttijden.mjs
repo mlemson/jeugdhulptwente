@@ -199,6 +199,7 @@ if(process.argv.includes('--test')){
   process.exit(0);
 }
 if(!loaded&&!embeddedOnly)throw new Error('Publicatie ontbreekt, bestaande gegevens blijven behouden');
+const availability=embeddedOnly?Promise.resolve([]):import('./beschikbaarheid.mjs').then(m=>m.collect()).catch(e=>{console.warn(e.message);return []});
 let progressTimer=null;
 if(!embeddedOnly){
   progressTimer=setInterval(()=>console.log(`[voortgang] ${getElement('#statusText').textContent}`),10000);
@@ -213,9 +214,10 @@ const rows=context.WachtlijstenApp.getData().map(row=>{
   return cleaned;
 });
 if(!Array.isArray(rows)||rows.length<20)throw new Error(`Onverwacht weinig regels: ${rows.length}`);
+const locations=await availability;
 const generatedAt=new Date().toISOString();
 const payload={
-  schemaVersion:1,generatedAt,rows,
+  schemaVersion:2,generatedAt,rows,locations,
   summary:embeddedOnly?'Initiële ingebouwde gegevens gepubliceerd.':context.WachtlijstenApp.getSummary(),
   report:embeddedOnly?'Nog geen automatische broncontrole uitgevoerd.':context.WachtlijstenApp.getReport(),
 };

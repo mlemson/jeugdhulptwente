@@ -3,7 +3,7 @@ name: Dagelijkse wachttijden-update
 on:
   push:
     branches: [main]
-    paths: ['index.html', 'scripts/update-wachttijden.mjs', '.github/workflows/update-wachttijden.yml']
+    paths: ['index.html', 'scripts/beschikbaarheid.mjs', 'scripts/update-wachttijden.mjs', '.github/workflows/update-wachttijden.yml']
   workflow_dispatch:
   schedule:
     - cron: '15 6 * * *'
@@ -39,6 +39,9 @@ jobs:
 
       - name: Regionale gegevens en filters testen
         run: node scripts/update-wachttijden.mjs --test
+
+      - name: Browserbibliotheek voor openbare locatiepagina's
+        run: npm install --ignore-scripts --no-save --no-package-lock playwright-core@1.56.1
 
       - name: Bronnen controleren en JSON maken
         run: node scripts/update-wachttijden.mjs
