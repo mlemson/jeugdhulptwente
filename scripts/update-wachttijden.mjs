@@ -6,6 +6,7 @@ import vm from 'node:vm';
 import { execFile } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { promisify } from 'node:util';
+import { collect, test as testRegional } from './beschikbaarheid.mjs';
 
 const execFileAsync=promisify(execFile);
 const here=path.dirname(fileURLToPath(import.meta.url));
@@ -195,11 +196,59 @@ if(process.argv.includes('--test')){
   assert.equal(parse('parseDenktank','praktijkdenktank.nl','Kind & Jeugd Locatie Tot het eerste gesprek Haaksbergen 4 weken 0 weken Volwassenzorg Haaksbergen 8 weken 10 weken'),1);
   assert.equal(parse('parseNijenkamp','nijenkamp.nl','Aanmeldingswachttijd diagnostiek: 12-13 weken'),1);
   assert.equal(parse('parsePlurynTwente','pluryn.nl','Behandelcentrum Twente Andere vestiging Wachttijd tot intake: 6 maanden'),0);
-  console.log('Regionale wachttijden, brondata en filters OK');
+  assert.equal(parse('parseJarabee','jarabee.nl','Behandeling Individueel\nJa\n8 weken\nIAG\nJa\n9 weken\nBehandelgroep\nNee\nPleeggezin\nJa\nIn overleg\nGezinshuis\nJa\nIn overleg'),4);
+  assert.equal(run("rowsFor('Jarabee').find(r=>r.w==='Gezinshuis').bText"),'In overleg');
+  assert.equal(parse('parseAtZorg','at-zorg.nl','Enschede\nArnhem\n4 weken\nEnschede\nOZJT/Samen14 (gemeenten Almelo, Borne) \n24 weken\n> 6 maanden'),2);
+  assert.equal(run("rowsFor('at.zorg').find(r=>r.d==='Jeugd').i"),24);
+  assert.equal(parse('parseHsk','hsk.nl','a.s.r. Enschede aanmeldpauze\naanmeldpauze'),1);
+  assert.equal(run("rowsFor('HSK Enschede')[0].i"),null);
+  assert.equal(parse('parseHsk','hsk.nl','CZ Enschede 5 weken 4 weken'),1);
+  assert.equal(parse('parseVanDerStam','vdstam.nl','Jeugd (tot 18 jaar)\nVolwassen (18+)\n\nIntakegesprek\n0-3 weken\n6-8 weken\n\nStart behandeling\n12-14 weken\n16-20 weken'),2);
+  assert.equal(run("rowsFor('Instituut van der Stam').find(r=>r.d==='Volwassenen').bText"),'16–20 wk');
+  assert.equal(parse('parsePpeb','ppeb.nl','Jeugd\nIntake: 2 weken\nVolwassenen\nIntake BGGZ: 2 weken\nIntake SGGZ: 4 weken'),2);
+  assert.equal(parse('parseReggedok','reggedok.nl','Sensorische integratietherapie\nEr is een wachtlijst van 2 maanden.\nDiagnostiek\nEr is een wachtlijst van 2-3 maanden.'),2);
+  assert.equal(parse('parseDeSynergie','desynergie.nl','Actuele wachttijden.\nJeugd\n6-8 weken\nDiagnostiek\n3-4 maanden\nVolwassenen\nLosser : 4-5 maanden\nVriezenveen : 6 maanden\nAmbulant\nJeugdwet (tot 18 jaar) : 6-8 weken\nContactinfo'),7);
+  assert.equal(run("rowsFor('De Synergie').find(r=>r.w==='Behandeling volwassenen'&&r.l==='Vriezenveen').bText"),'6 mnd');
+  assert.equal(parse('parseFamilySupporters','familysupporters.nl','Wachttijden bij FamilySupporters Twente\nBijgewerkt op 16 november 2026\nJeugd (tot 18 jaar): 4 tot 5 maanden'),1);
+  assert.equal(parse('parseMediant','mediant.nl','Obsessieve-compulsieve en verwante stoornissen\n8\n5\nBipolaire-stemmingsstoornissen\n23\n12'),2);
+  assert.equal(run("pageDate('Deze pagina is voor het laatst bijgewerkt op:\\n03 december 2026')"),'2026-12-03');
+
+  // Status: hoe recent wij lazen staat los van hoe oud de opgave is.
+  const now=new Date().toISOString();
+  const status=row=>{context.fixture=row;return run('statusLabel(fixture)')};
+  assert.match(status({live:true,checkedAt:now,date:now.slice(0,10)}),/good.*Actueel bevestigd/);
+  assert.match(status({live:true,checkedAt:now,date:'2026-01-01'}),/quality ">Gecontroleerd, opgave ouder/);
+  assert.match(status({live:false,checkedAt:now,date:'2026-01-01',refreshState:'checked',k:'concrete'}),/Niet opnieuw bevestigd/);
+  assert.match(status({live:false,checkedAt:now,refreshState:'unavailable'}),/Bron niet bereikbaar/);
+  assert.match(status({live:true,checkedAt:'2026-01-01T00:00:00Z'}),/Al even niet gecontroleerd/);
+  // Sortering: een onbekende start telt niet als nul weken.
+  context.fixture=[{i:1,b:null,k:'concrete'},{i:null,b:null,k:'unknown'},{i:2,b:3},{i:4,b:4,bw:true},{i:null,b:null,k:'route'}];
+  assert.equal(JSON.stringify(run('fixture.map(sortRank)')),'[[1,1],[3,0],[0,5],[0,4],[2,0]]');
+  // Een verouderde eigen opgave wijkt voor een recente regionale opgave; volwassenen en hulp aan huis blijven vindbaar.
+  context.fixture=[{p:'Karakter',l:'Hengelo',home:true,g:['Borne'],date:now.slice(0,10)}];
+  run("regional=fixture;rowsFor('Karakter')[0].live=false;rowsFor('Karakter')[0].date='2026-08-05'");
+  assert.equal(run("visibleRows().filter(r=>r.p==='Karakter').length"),1);
+  assert.equal(run("servesLocation(fixture[0],'Borne')"),true);
+  assert.equal(run("servesLocation(fixture[0],'Almelo')"),false);
+  run('regional=[]');
+  assert.equal(run("visibleRows().filter(r=>r.p==='Karakter').length"),1);
+  testRegional();
+  console.log('Regionale wachttijden, brondata, status, sortering en filters OK');
   process.exit(0);
 }
 if(!loaded&&!embeddedOnly)throw new Error('Publicatie ontbreekt, bestaande gegevens blijven behouden');
-const availability=embeddedOnly?Promise.resolve([]):import('./beschikbaarheid.mjs').then(m=>m.collect()).catch(e=>{console.warn(e.message);return []});
+const previous=await fs.readFile(path.join(root,'wachtlijsten_data.json'),'utf8').then(JSON.parse).catch(()=>({}));
+let regional=previous.regional||[],regionalReport='';
+if(!embeddedOnly){
+  // Bij een storing blijven de vorige regionale opgaven staan; hun controledatum laat zien dat ze ouder worden.
+  try{
+    regional=await collect();
+    regionalReport=`✓ Beschikbaarheidswijzer Twente: ${regional.length} opgaven van ${new Set(regional.map(row=>row.p)).size} aanbieders gelezen`;
+  }catch(error){
+    regionalReport=`! Beschikbaarheidswijzer Twente niet gelezen, vorige opgaven blijven staan: ${error.message}`;
+  }
+  console.log(regionalReport);
+}
 let progressTimer=null;
 if(!embeddedOnly){
   progressTimer=setInterval(()=>console.log(`[voortgang] ${getElement('#statusText').textContent}`),10000);
@@ -208,19 +257,20 @@ if(!embeddedOnly){
   const app=context.WachtlijstenApp;
   if(!app.getData().some(row=>row.live)||app.getReport().includes('! Parserfout')||app.getSummary()==='Verversing mislukt.')throw new Error(app.getReport());
 }
+// Eén regionale opgave per regel houdt het bestand klein en de dagelijkse verschillen leesbaar.
+const serialize=({regional,...rest})=>JSON.stringify(rest,null,2).replace(/\n\}$/,()=>',\n  "regional": [\n'+regional.map(row=>JSON.stringify(row)).join(',\n')+'\n  ]\n}\n');
 const rows=context.WachtlijstenApp.getData().map(row=>{
   const cleaned={...row};
   delete cleaned.rid;delete cleaned.sources;delete cleaned.ws;delete cleaned.mergedCount;
   return cleaned;
 });
 if(!Array.isArray(rows)||rows.length<20)throw new Error(`Onverwacht weinig regels: ${rows.length}`);
-const locations=await availability;
 const generatedAt=new Date().toISOString();
 const payload={
-  schemaVersion:2,generatedAt,rows,locations,
+  schemaVersion:2,generatedAt,rows,regional,
   summary:embeddedOnly?'Initiële ingebouwde gegevens gepubliceerd.':context.WachtlijstenApp.getSummary(),
-  report:embeddedOnly?'Nog geen automatische broncontrole uitgevoerd.':context.WachtlijstenApp.getReport(),
+  report:embeddedOnly?'Nog geen automatische broncontrole uitgevoerd.':regionalReport+'\n'+context.WachtlijstenApp.getReport(),
 };
-await fs.writeFile(path.join(root,'wachtlijsten_data.json'),JSON.stringify(payload,null,2)+'\n','utf8');
+await fs.writeFile(path.join(root,'wachtlijsten_data.json'),serialize(payload),'utf8');
 console.log(`wachtlijsten_data.json geschreven: ${rows.length} regels (${generatedAt})`);
 process.exit(0);

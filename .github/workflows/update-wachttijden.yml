@@ -40,9 +40,6 @@ jobs:
       - name: Regionale gegevens en filters testen
         run: node scripts/update-wachttijden.mjs --test
 
-      - name: Browserbibliotheek voor openbare locatiepagina's
-        run: npm install --ignore-scripts --no-save --no-package-lock playwright-core@1.56.1
-
       - name: Bronnen controleren en JSON maken
         run: node scripts/update-wachttijden.mjs
 
