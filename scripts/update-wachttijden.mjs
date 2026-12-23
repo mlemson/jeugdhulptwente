@@ -64,7 +64,7 @@ function extractHtml(raw,finalUrl){
   const links=[];
   for(const match of raw.matchAll(/href\s*=\s*["']([^"']+)["']/gi)){
     try{
-      const absolute=new URL(match[1],finalUrl).href;
+      const absolute=new URL(decodeEntities(match[1]),finalUrl).href;
       if(/^https?:/i.test(absolute))links.push(absolute);
     }catch{}
   }
@@ -84,7 +84,7 @@ async function extractPdf(buffer){
     'from pypdf import PdfReader',
     `p=Path(${JSON.stringify(temp)})`,
     'r=PdfReader(str(p))',
-    'print("\\n".join((page.extract_text() or "") for page in r.pages))',
+    'print("\\n".join((page.extract_text(extraction_mode="layout") or "") for page in r.pages))',
   ].join(';');
   try{
     const {stdout}=await execFileAsync('python',['-c',program],{cwd:root,maxBuffer:16*1024*1024,timeout:30000});
@@ -168,12 +168,40 @@ const context={
 context.window=context;context.globalThis=context;
 vm.createContext(context);
 vm.runInContext(code,context,{filename:'index-inline.js'});
-await context.WachtlijstenApp.initPromise;
+const loaded=await context.WachtlijstenApp.initPromise;
+if(process.argv.includes('--test')){
+  const assert=(await import('node:assert/strict')).default;
+  const run=expr=>vm.runInContext(expr,context);
+  function parse(name,host,text){
+    context.fixture=new Map([['https://'+host+'/',{text}]]);
+    return run(name+'(fixture)');
+  }
+  assert.equal(parse('parseIjsselgroep','jeugdpraktijkijsselgroep.nl','GGZ behandeling: 99 weken\nTwente\nGemeenten: Enschede, Hengelo\nDyslexie diagnostiek: 3 - 7 weken\nGGZ behandeling: 12 weken\nFlevoland\nDyslexie behandeling: 40 weken'),2);
+  assert.equal(run("data.find(r=>r.w==='Jeugd-GGZ'&&r.p.includes('IJssel')).b"),12);
+  assert.equal(parse('parseIjsselgroep','jeugdpraktijkijsselgroep.nl','Hof van Twente\nGGZ behandeling: 20 weken'),0);
+  assert.equal(parse('parseJuno','praktijkjuno.nl','Onderzoek: 12 – 16 weken Behandeling: 0 - 4 weken'),2);
+  assert.equal(run("rowsFor('Praktijk Juno').find(r=>r.w==='Behandeling').bText"),'0–4 wk');
+  assert.equal(parse('parseJuno','praktijkjuno.nl','Onderzoek: 8-2 weken Behandeling: 2 weken Behandeling: 6 weken'),0);
+  assert.equal(parse('parseYouz','youz.nl','Enschede Hengelosestraat (poli Twente) 18 0 4 0'),2);
+  assert.equal(run("rowsFor('Youz poli Twente').find(r=>r.d==='Volwassenen').i"),4);
+  assert.equal(parse('parseDoppa','doppazorg.nl','Kind en jeugd Locatie Enschede Behandeling: 3 maanden Diagnostiek: 3 tot 6 maanden Locatie Oldenzaal Behandeling: 8 maanden Volwassenen Locatie Enschede Behandeling/diagnostiek: 11 maanden'),4);
+  assert.equal(run("rowsFor('DOPPA zorg').find(r=>r.l==='Enschede'&&r.w==='Diagnostiek').iText"),'3–6 mnd');
+  assert.equal(run("matchesLocation('Hof van Twente','Hengelo')"),false);
+  assert.equal(run("matchesLocation('Enschede / Twente','Enschede')"),true);
+  assert.equal(run("pageDate('Wachttijden')"),null);
+  run("els.search.value='Juno Enschede';render()");
+  assert.match(getElement('rows').innerHTML,/Praktijk Juno/);
+  console.log('Regionale wachttijden, brondata en filters OK');
+  process.exit(0);
+}
+if(!loaded&&!embeddedOnly)throw new Error('Publicatie ontbreekt, bestaande gegevens blijven behouden');
 let progressTimer=null;
 if(!embeddedOnly){
   progressTimer=setInterval(()=>console.log(`[voortgang] ${getElement('#statusText').textContent}`),10000);
   await context.WachtlijstenApp.refreshSources();
   clearInterval(progressTimer);
+  const app=context.WachtlijstenApp;
+  if(!app.getData().some(row=>row.live)||app.getReport().includes('! Parserfout')||app.getSummary()==='Verversing mislukt.')throw new Error(app.getReport());
 }
 const rows=context.WachtlijstenApp.getData().map(row=>{
   const cleaned={...row};
