@@ -125,9 +125,9 @@ footer{font-size:.77rem;color:var(--muted);line-height:1.5;padding:16px 2px 8px}
 </section>
 
 <div id="launchNotice" class="notice warn" hidden><b>Online verversen is niet actief wanneer je de HTML rechtstreeks opent.</b> Start de pagina via <code>START_WACHTLIJSTEN_TWENTE_v20.bat</code>.</div>
-<div class="bar"><span><b id="providers">0</b> aanbieders</span><label class="subs"><input id="subs" type="checkbox"> Ook onderaannemers en coöperatieleden (<span id="subsCount">0</span>)</label><button id="reset" class="btn secondary">Opnieuw kiezen</button></div>
+<div class="bar"><span><b id="providers">0</b> aanbieders</span><label class="subs" title="In de afgelopen drie dagen uitgelezen. Bekende brondatums mogen hooguit 90 dagen oud zijn."><input id="recentOnly" type="checkbox"> Alleen recent uitgelezen</label><label class="subs"><input id="subs" type="checkbox"> Ook onderaannemers en coöperatieleden (<span id="subsCount">0</span>)</label><button id="reset" class="btn secondary">Opnieuw kiezen</button></div>
 
-<section class="panel"><table><thead><tr><th>Aanbieder</th><th>Soort</th><th>Plaats</th><th>Aanbod</th><th>Intake</th><th>Start</th><th>Bijgewerkt</th><th></th></tr></thead>
+<section class="panel"><table><thead><tr><th>Aanbieder</th><th>Soort</th><th>Plaats</th><th>Aanbod</th><th>Intake</th><th>Start</th><th>Brondatum</th><th></th></tr></thead>
 <tbody id="rows"></tbody></table><div id="empty" class="empty" hidden>Geen resultaten. Kies minder filters of “Ook buiten Twente”.</div></section>
 </div>
 <footer>
@@ -530,13 +530,16 @@ function matchesLocation(x,choice){
 function matchesAge(x,age){return !age||!x.ages?.length||x.ages.includes(age)}
 function isOld(x){return !!x.date&&Date.parse(x.date)<Date.now()-90*86400000}
 // Twee losse vragen: is de bron onlangs gelezen, en hoe oud is de opgave in die bron?
+function verified(x){
+ return x.live===true&&Date.now()-Date.parse(x.checkedAt)<3*86400000&&!isOld(x);
+}
 function statusLabel(x){
  const recent=value=>value&&Date.now()-Date.parse(value)<3*86400000;
  const label=recent(x.manualAt)?''
   :!recent(x.checkedAt)?'Niet gecontroleerd'
-  :x.live?(isOld(x)?'Verouderd':'')
+  :x.live?(isOld(x)?'Verouderde bron':'')
   :x.refreshState==='unavailable'?'Bron onbereikbaar'
-  :x.k==='unknown'?'Niet openbaar':'Niet bevestigd';
+  :x.k==='unknown'?'Geen termijn gevonden':'Niet bevestigd';
  return label&&'<span class="warn-text">'+label+'</span>';
 }
 // Een oude of ontbrekende eigen opgave wijkt voor de regionale opgave van dezelfde aanbieder.
@@ -577,6 +580,7 @@ function render(){
  const finds=(hay,word)=>word.length>4?hay.includes(word):hay.split(/[^\p{L}\p{N}]+/u).some(part=>part.startsWith(word))||(/[^\p{L}\p{N}]/u.test(word)&&hay.includes(word));
 
  const filtered=visibleRows().filter(x=>{
+   if($("#recentOnly").checked&&!verified(x))return false;
    const hay=plain([x.p,x.l,...places(x.l),...targetsOf(x),x.c,x.s,x.w||"",...serviceTypes(x),...x.e].join(" "));
    return (!q||q.split(/\s+/).every(word=>/^(?:behandeling|begeleiding)$/.test(word)?kindsOf(x).some(kind=>kind.toLowerCase()===word):finds(hay,word)))
      &&(!isDefaultHiddenSetting(x)||explicitlyRequestsHiddenSetting())
@@ -594,6 +598,7 @@ function render(){
  $("#subsCount").textContent=new Set(filtered.filter(isExtra).map(x=>normalizeProviderKey(x.p))).size;
  const list=mergeEquivalentResults($("#subs").checked?filtered:filtered.filter(x=>!isExtra(x)),offerFilter);
  list.sort((a,b)=>{
+   if(verified(a)!==verified(b))return verified(a)?-1:1;
    const ra=sortRank(a),rb=sortRank(b);
    return ra[0]-rb[0]||ra[1]-rb[1]||ra[2]-rb[2]||a.p.localeCompare(b.p,"nl");
  });
@@ -610,15 +615,15 @@ function render(){
  els.rows.innerHTML=lines.map(([x,more,key])=>{
   const near=town=>municipalitiesOf(town).includes(els.location.value)?0:municipalitiesOf(town).length?1:2;
   const towns=x.l.split(' / ').sort((a,b)=>near(a)-near(b)),adults=targetsOf(x).includes('Volwassenen');
-  const info=[['Toelichting',x.s],['Plaatsen',towns.length>3&&towns.join(', ')],['Expertise',groupedExpertise(x).join(', ')],['Contract',x.c],['Bron',sourceHtml(x)]];
+  const info=[['Herkomst',x.bw?'Beschikbaarheidswijzer Twente':'Aanbiedersoverzicht'],[x.live?'Uitgelezen':'Pagina bekeken',x.checked&&x.checkedAt&&day(x.checkedAt)],['Toelichting',x.s],['Plaatsen',towns.length>3&&towns.join(', ')],['Expertise',groupedExpertise(x).join(', ')],['Contract',x.c],['Bron',sourceHtml(x)]];
   return `<tr>
    <td><a class="provider" href="${(x.sources||sourceUrls(x))[0]}" target="_blank" rel="noopener noreferrer">${x.p}</a>${adults?`<span class="adult">${targetsOf(x).includes('Jeugd')?'jeugd en 18+':'18+'}</span>`:''}${age&&!x.ages.length?'<span class="warn-text">Leeftijd onbekend</span>':''}${more?`<button class="more" type="button" data-key="${key}" aria-expanded="${expanded.has(key)}">${expanded.has(key)?'Minder tonen':'Nog '+more+(more>1?' wachttijden':' wachttijd')}</button>`:''}</td>
    <td>${kindsOf(x).filter(kind=>kind!=='Niet vastgesteld').map(kind=>`<span class="kind ${kind.toLowerCase()}">${kind}</span>`).join('')||'-'}</td>
    <td>${towns.length>3?towns.slice(0,2).join(', ')+' +'+(towns.length-2):towns.join(', ')}</td>
    <td>${combinedOfferWaitHtml(x,offerFilter)}</td>
-   <td class="wait ${speed(x.i)}" data-label="Intake">${textWait(x,"i")}</td>
-   <td class="wait ${speed(x.b)}" data-label="Start">${textWait(x,"b")}</td>
-   <td data-label="Bijgewerkt">${Date.parse(x.date)?day(x.date):'Onbekend'}${statusLabel(x)}</td>
+   <td class="wait ${verified(x)?speed(x.i):""}" data-label="Intake">${textWait(x,"i")}</td>
+   <td class="wait ${verified(x)?speed(x.b):""}" data-label="Start">${textWait(x,"b")}</td>
+   <td data-label="Brondatum">${x.live&&Date.parse(x.date)?day(x.date):!x.live&&Date.parse(x.date)?'Archief '+day(x.date):'Onbekend'}${statusLabel(x)}</td>
    <td><span class="info-wrap"><button class="info-btn${x.r?' note':''}" type="button" aria-label="Toelichting bij ${x.p}">i</button><span class="tip" role="tooltip">${info.filter(([,text])=>text).map(([title,text])=>`<div><b>${title}</b>${text}</div>`).join('')}</span></span></td>
   </tr>`;
  }).join("");
@@ -1054,7 +1059,7 @@ async function refreshSources(){
   els.dot.className='dot err';els.status.textContent='Online verversen mislukt: '+e.message;els.refreshSummary.textContent='Verversing mislukt.';els.refreshReport.textContent=e.stack||e.message;
  }finally{els.refresh.disabled=false}
 }
-[els.search,els.target,els.careLevel,els.offerType,els.location,els.age,els.expertise,$("#subs")].forEach(e=>e.addEventListener("input",render));
+[els.search,els.target,els.careLevel,els.offerType,els.location,els.age,els.expertise,$("#subs"),$("#recentOnly")].forEach(e=>e.addEventListener("input",render));
 function showResults(show){$("#start").hidden=show;$("#results").hidden=!show}
 $("#start").addEventListener("click",event=>{
  const offer=event.target.closest("[data-offer]")?.dataset.offer;
@@ -1068,7 +1073,7 @@ els.rows.addEventListener("click",event=>{
  render();
  [...els.rows.querySelectorAll(".more")].find(button=>button.dataset.key===key)?.focus();
 });
-$("#reset").addEventListener("click",()=>{els.search.value="";els.target.value="Jeugd";$("#subs").checked=false;els.careLevel.value="";els.offerType.value="__regular__";els.location.value="";els.age.value="";els.expertise.value="";showResults(false);render()});
+$("#reset").addEventListener("click",()=>{els.search.value="";els.target.value="Jeugd";$("#subs").checked=false;$("#recentOnly").checked=false;els.careLevel.value="";els.offerType.value="__regular__";els.location.value="";els.age.value="";els.expertise.value="";showResults(false);render()});
 async function handleRefresh(){return isLocalServer()?refreshSources():reloadPublishedData()}
 els.refresh.addEventListener("click",handleRefresh);
 

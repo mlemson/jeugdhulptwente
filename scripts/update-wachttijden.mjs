@@ -221,6 +221,9 @@ if(process.argv.includes('--test')){
   assert.match(status({live:false,checkedAt:now,date:'2026-01-01',refreshState:'checked',k:'concrete'}),/Niet bevestigd/);
   assert.match(status({live:false,checkedAt:now,refreshState:'unavailable'}),/Bron onbereikbaar/);
   assert.match(status({live:true,checkedAt:'2026-01-01T00:00:00Z'}),/Niet gecontroleerd/);
+  assert.equal(run("verified({live:false,checkedAt:new Date().toISOString()})"),false);
+  assert.equal(run("verified({live:true,checkedAt:new Date().toISOString(),date:'2020-01-01'})"),false);
+  assert.equal(run("verified({live:true,checkedAt:new Date().toISOString(),date:null})"),true);
   // Sortering: een onbekende start telt niet als nul weken.
   context.fixture=[{i:1,b:null,k:'concrete'},{i:null,b:null,k:'unknown'},{i:2,b:3},{i:4,b:4,bw:true},{i:null,b:null,k:'route'}];
   assert.equal(JSON.stringify(run('fixture.map(sortRank)')),'[[2,1,1],[2,3,0],[2,0,5],[2,0,4],[2,2,0]]');

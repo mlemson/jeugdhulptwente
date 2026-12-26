@@ -115,7 +115,9 @@ export function toRows(locations,now=Date.now()){
    const wait=readWait(w);
    const date=[loc.refreshedAt,w.updatedAt].filter(Boolean).sort().at(-1)?.slice(0,10);
    if(!wait||!date||Date.parse(date)>now+DAY)continue;
-   const name=clean(w.category.name).replace(/ - [A-Z0-9-]+$/,'').replace(/^Bij ADHD en gedragsproblemen$/,'Medicatiecontrole ADHD en gedrag');
+   // Juno publiceert onderzoek als aparte locatie onder de generieke behandelcode.
+   const research=provider.slug==='praktijk-juno'&&loc.slug==='praktijk-juno-diagnostiek'&&/^Behandeling Individueel(?: - |$)/i.test(w.category.name);
+   const name=research?'Onderzoek / diagnostiek':clean(w.category.name).replace(/ - [A-Z0-9-]+$/,'').replace(/^Bij ADHD en gedragsproblemen$/,'Medicatiecontrole ADHD en gedrag');
    const features=w.features||[],named=id=>features.filter(f=>f.featureId===id).map(f=>clean(f.name));
    const remark=[...new Set([w.waitingRemarks,w.intakeDaysRemarks].map(clean).filter(t=>t&&!/^(?:nvt|n\.v\.t\.?|-)$/i.test(t)))].join(' · ');
    const municipalities=(w.municipalities||[]).map(m=>clean(m.name));
@@ -191,6 +193,9 @@ export function test(){
  assert.equal(rest.length,0);
  assert.deepEqual([row.p,row.l,row.b,row.date,row.g],['Karakter','Almelo / Hengelo',10,'2026-12-16',['Hengelo']]);
  assert.equal(row.s,'b é /b');
+ const juno={...region.locations[0],careprovider:{name:'Praktijk Juno',slug:'praktijk-juno'},waitingTimes:[{waitingType:'DAYS',waitingAmount:84,category,features:[]}]};
+ const entries=toRows([{...juno,slug:'praktijk-juno-diagnostiek'},{...juno,slug:'praktijk-juno'}],Date.parse('2026-12-23'));
+ assert.deepEqual(entries.map(r=>r.a[0]).sort(),['Behandeling','Diagnostiek']);
  assert.equal(toRows(decode(html),Date.parse('2026-12-01')).length,0);
  assert.throws(()=>decode('<html></html>'));
 }
